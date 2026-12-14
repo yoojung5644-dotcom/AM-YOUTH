@@ -459,11 +459,6 @@ main {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-/* 키보드 접근 시 포커스 표시 */
-#closeModal:focus-visible {
-    outline: 2px solid white;
-}
-
 body.modal-open {
     overflow: hidden;
 }
