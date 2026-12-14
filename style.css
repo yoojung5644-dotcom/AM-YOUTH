@@ -114,6 +114,25 @@ main {
     border-top: 2px solid var(--navy);
 }
 
+/* CONNECT WITH US */
+.social-title {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* 인스타그램 안내 문구 */
+.social-description {
+    margin: 0 0 20px;
+    color: var(--sub-text);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
 /* 인스타그램 버튼 */
 .instagram-button {
     display: flex;
@@ -137,18 +156,6 @@ main {
 
 .instagram-button svg {
     flex-shrink: 0;
-}
-
-/* 하단 교회명 */
-footer {
-    padding: 0 16px 30px;
-    text-align: center;
-}
-
-footer p {
-    margin: 0;
-    font-size: 14px;
-    color: var(--sub-text);
 }
 
 /* 주보 확대 화면 */
