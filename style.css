@@ -119,8 +119,8 @@ main {
 
 /* 표어 영역 및 구분선 */
 .motto-section {
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding-top: 30px;
+    padding-bottom: 30px;
     border-top: 2px solid var(--navy);
     text-align: left;
 }
