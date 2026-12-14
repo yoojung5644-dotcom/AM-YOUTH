@@ -122,6 +122,12 @@ main {
     letter-spacing: -1px;
 }
 
+/* 표어 세로 구분선 */
+.motto-content {
+    border-left: 3px solid var(--navy);
+    padding-left: 16px;
+}
+
 /* 청년회 표어 */
 .motto-text {
     margin: 0 0 10px;
