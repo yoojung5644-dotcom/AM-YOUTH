@@ -158,7 +158,7 @@ main {
     line-height: 1.6;
 }
 
-/* 인스타그램 영역 및 구분선 */
+/* SNS 영역 및 구분선 */
 .social-section {
     padding-top: 16px;
     padding-bottom: 16px;
@@ -175,7 +175,7 @@ main {
     text-align: center;
 }
 
-/* 인스타그램 안내 문구 */
+/* SNS 안내 문구 */
 .social-description {
     margin: 0 0 20px;
     color: var(--sub-text);
@@ -184,8 +184,9 @@ main {
     text-align: center;
 }
 
-/* 인스타그램 버튼 */
-.instagram-button {
+/* 인스타그램 및 유튜브 버튼 */
+.instagram-button,
+.youtube-button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -201,11 +202,20 @@ main {
     transition: background-color 0.2s;
 }
 
-.instagram-button:hover {
+/* 인스타그램과 유튜브 버튼 사이 간격 */
+.youtube-button {
+    margin-top: 12px;
+}
+
+/* SNS 버튼 마우스 오버 효과 */
+.instagram-button:hover,
+.youtube-button:hover {
     background-color: #405D7D;
 }
 
-.instagram-button svg {
+/* SNS 버튼 로고 크기 유지 */
+.instagram-button svg,
+.youtube-button svg {
     flex-shrink: 0;
 }
 
