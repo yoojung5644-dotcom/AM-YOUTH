@@ -169,8 +169,8 @@ main {
 
 /* 예배 안내 영역 및 구분선 */
 .worship-time-section {
-    padding-top: 30px;
-    padding-bottom: 30px;
+    padding-top: 40px;
+    padding-bottom: 40px;
     padding-left: 0px;
     padding-right: 0px;
     border-top: 2px solid var(--navy);
@@ -255,8 +255,8 @@ main {
 
 /* 표어 영역 및 구분선 */
 .motto-section {
-    padding-top: 30px;
-    padding-bottom: 30px;
+    padding-top: 40px;
+    padding-bottom: 40px;
     border-top: 2px solid var(--navy);
     text-align: left;
 }
