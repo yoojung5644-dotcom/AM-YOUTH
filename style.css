@@ -84,7 +84,7 @@ main {
 .bulletin {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 30px;
 }
 
 /* 주보 이미지 버튼 */
