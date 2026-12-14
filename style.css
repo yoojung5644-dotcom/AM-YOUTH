@@ -228,10 +228,14 @@ main {
 
 /* 청년회 로고 */
 .footer-logo {
-    display: block;
+    display: inline-block;
     width: 150px;
     height: auto;
-    margin: 0 auto -15px;
+    margin-top: 0px;
+    margin-bottom: -8px;
+    margin-left: 0px;
+    margin-right: 0px;
+    vertical-align: top;
 }
 
 /* 저작권 문구 */
