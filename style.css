@@ -104,12 +104,33 @@ main {
     margin-bottom: 22px;
 }
 
+/* 주보 제목 및 날짜 배치 */
+.bulletin-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 /* 이번 주 주보 */
 .section-heading h2 {
     margin: 0 0 10px;
     font-size: 27px;
     font-weight: 800;
     letter-spacing: -1px;
+}
+
+/* 주보 날짜 */
+.bulletin-date {
+    margin-top: 0px;
+    margin-bottom: 10px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--sub-text);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0px;
+    line-height: 1.5;
+    white-space: nowrap;
 }
 
 /* 주보 확대 안내 문구 */
