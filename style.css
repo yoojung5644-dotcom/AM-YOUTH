@@ -167,6 +167,92 @@ main {
     box-shadow: 0 4px 16px rgba(48, 73, 103, 0.08);
 }
 
+/* 예배 안내 영역 및 구분선 */
+.worship-time-section {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    padding-left: 0px;
+    padding-right: 0px;
+    border-top: 2px solid var(--navy);
+}
+
+/* 예배 안내 제목 */
+.worship-time-title {
+    margin-top: 0px;
+    margin-bottom: 18px;
+    margin-left: 0px;
+    margin-right: 0px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+/* 개별 예배 안내 영역 */
+.worship-time-item {
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+/* 청년예배와 목장예배 사이 간격 */
+.worship-time-item + .worship-time-item {
+    margin-top: 20px;
+}
+
+/* 예배 명칭 및 시간 배치 */
+.worship-time-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0px;
+    margin-bottom: 4px;
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+/* 예배 명칭 */
+.worship-time-name {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.5;
+}
+
+/* 예배 시간 */
+.worship-time-hour {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0px;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/* 예배 장소 */
+.worship-time-location {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--sub-text);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1.6;
+}
+
 /* 표어 영역 및 구분선 */
 .motto-section {
     padding-top: 30px;
