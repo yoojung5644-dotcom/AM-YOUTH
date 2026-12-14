@@ -61,7 +61,7 @@ button {
 
 /* 구분선 */
 .hero-divider {
-    width: 40px;
+    width: 56px;
     height: 1px;
     background-color: var(--divider);
     margin: 22px auto;
