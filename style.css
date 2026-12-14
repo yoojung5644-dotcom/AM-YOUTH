@@ -1,0 +1,142 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 auto;
+    padding: 60px 24px;
+    max-width: 800px;
+    background-color: #F3F0E8;
+    color: #203750;
+    font-family: "Pretendard", "Malgun Gothic", sans-serif;
+    text-align: center;
+}
+
+/* AM YOUTH 제목 */
+h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+}
+
+/* 소제목 */
+h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 20px 0;
+    letter-spacing: -1px;
+}
+
+/* 일반 문구 */
+p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #536A80;
+}
+
+/* 구분선 */
+hr {
+    border: none;
+    border-top: 1px solid #D3D9DF;
+    margin: 40px 0;
+}
+
+/* 주보 이미지 배치 */
+.bulletin {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.image-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: zoom-in;
+}
+
+/* 주보 이미지 디자인 */
+.bulletin img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* 주보 확대 화면 */
+#imageModal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 60px 10px 20px;
+    border: none;
+    background-color: #111111;
+    overflow: auto;
+}
+
+#imageModal[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#imageModal::backdrop {
+    background-color: #111111;
+}
+
+/* 확대된 주보 이미지 */
+#modalImage {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* 닫기 버튼 */
+#closeModal {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    font-size: 32px;
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* 확대 화면에서 배경 스크롤 방지 */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* 인스타그램 바로가기 버튼 */
+.instagram-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #203750;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.instagram-button:hover {
+    background-color: #385570;
+}
