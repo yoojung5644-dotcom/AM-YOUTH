@@ -396,6 +396,7 @@ main {
     border: none;
     background-color: #111111;
     overflow: auto;
+    touch-action: manipulation;
 }
 
 #imageModal[open] {
