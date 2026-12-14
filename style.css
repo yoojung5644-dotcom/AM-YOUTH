@@ -426,12 +426,7 @@ main {
     width: 36px;
     height: 36px;
     padding: 0px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
-    line-height: 1;
-    color: white;
+    font-size: 0px;
     background: rgba(255, 255, 255, 0.15);
     border: none;
     border-radius: 50%;
@@ -439,6 +434,29 @@ main {
     z-index: 10;
     outline: none;
     -webkit-tap-highlight-color: transparent;
+}
+
+/* X 모양 크기 및 중앙 배치 */
+#closeModal::before,
+#closeModal::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 2px;
+    background-color: #FFFFFF;
+    border-radius: 1px;
+}
+
+/* X 모양 오른쪽 대각선 */
+#closeModal::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* X 모양 왼쪽 대각선 */
+#closeModal::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 /* 키보드 접근 시 포커스 표시 */
