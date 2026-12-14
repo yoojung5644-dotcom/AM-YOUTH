@@ -30,7 +30,7 @@ button {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: px;
+    gap: 0;
 }
 
 /* AM YOUTH */
@@ -106,10 +106,12 @@ main {
     box-shadow: 0 4px 16px rgba(48, 73, 103, 0.08);
 }
 
-/* 인스타그램 영역 */
+/* 인스타그램 영역 및 구분선 */
 .social-section {
-    margin-top: 32px;
+    margin-top: 24px;
+    padding-top: 24px;
     padding-bottom: 24px;
+    border-top: 1px solid #C5CDD6;
 }
 
 /* 인스타그램 버튼 */
@@ -119,7 +121,7 @@ main {
     justify-content: center;
     gap: 12px;
     width: 100%;
-    padding:15px 20px;
+    padding: 15px 20px;
     background-color: var(--navy);
     color: #FFFFFF;
     font-size: 16px;
