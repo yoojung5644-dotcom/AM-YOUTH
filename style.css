@@ -177,7 +177,7 @@ main {
 
 /* SNS 안내 문구 */
 .social-description {
-    margin: 0 0 200px;
+    margin: 0 0 20px;
     color: var(--sub-text);
     font-size: 14px;
     line-height: 1.2;
