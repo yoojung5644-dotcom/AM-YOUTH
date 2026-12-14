@@ -25,7 +25,7 @@ button {
 /* 상단 예배 안내 영역 */
 .brand-header {
     background-color: var(--navy);
-    padding: 10px 20px;
+    padding: 5px 20px;
     text-align: center;
     display: flex;
     flex-direction: column;
