@@ -431,6 +431,13 @@ main {
     border-radius: 50%;
     cursor: pointer;
     z-index: 10;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 키보드 접근 시 포커스 표시 */
+#closeModal:focus-visible {
+    outline: 2px solid white;
 }
 
 body.modal-open {
