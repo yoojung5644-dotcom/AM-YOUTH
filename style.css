@@ -55,7 +55,7 @@ button {
 
 /* 주보 영역 */
 main {
-    max-width: 800px;
+    max-width: 100px;
     margin: 0 auto;
     padding: 32px 24px 0;
 }
