@@ -395,20 +395,23 @@ main {
     padding: 60px 10px 20px;
     border: none;
     background-color: #111111;
-    overflow: auto;
-    touch-action: manipulation;
+    overflow: hidden;
+    touch-action: none;
 }
 
+/* 주보 확대 화면 중앙 배치 */
 #imageModal[open] {
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+/* 주보 확대 화면 배경 */
 #imageModal::backdrop {
     background-color: #111111;
 }
 
+/* 확대된 주보 이미지 */
 #modalImage {
     display: block;
     width: auto;
@@ -416,6 +419,10 @@ main {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+    transform-origin: center center;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
 /* 주보 확대 화면 닫기 버튼 */
@@ -459,6 +466,7 @@ main {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
 
+/* 주보 확대 화면에서 배경 스크롤 방지 */
 body.modal-open {
     overflow: hidden;
 }
