@@ -3,51 +3,118 @@
     box-sizing: border-box;
 }
 
+:root {
+    --navy: #203750;
+    --blue: #607B98;
+    --ivory: #F7F6F2;
+    --line: #D9DFE5;
+}
+
 body {
-    margin: 0 auto;
-    padding: 60px 24px;
-    max-width: 800px;
-    background-color: #F3F0E8;
-    color: #203750;
+    margin: 0;
+    background-color: var(--ivory);
+    color: var(--navy);
     font-family: "Pretendard", "Malgun Gothic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* 상단 예배 안내 */
+
+.hero {
+    background: linear-gradient(
+        145deg,
+        #EDF1F6 0%,
+        #DCE5EF 55%,
+        #C4D3E3 100%
+    );
+    padding: 48px 24px 56px;
     text-align: center;
 }
 
-/* AM YOUTH 제목 */
-h1 {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 6px;
-    margin-bottom: 20px;
+.hero-inner {
+    max-width: 800px;
+    margin: 0 auto;
 }
 
-/* 소제목 */
-h2 {
-    font-size: 28px;
+.hero h1 {
+    margin: 0 0 38px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.hero-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--blue);
+}
+
+.hero h2 {
+    margin: 12px 0 18px;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.slogan {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+.worship-time {
+    margin: 20px 0 0;
+    font-size: 13px;
+    color: var(--blue);
+}
+
+/* 본문 */
+
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 36px 24px 0;
+}
+
+/* 주보 제목 */
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.section-label {
+    font-size: 10px;
     font-weight: 700;
-    margin: 20px 0;
+    letter-spacing: 2.5px;
+    color: var(--blue);
+}
+
+.section-heading h2 {
+    margin: 8px 0 10px;
+    font-size: 27px;
+    font-weight: 800;
     letter-spacing: -1px;
 }
 
-/* 일반 문구 */
-p {
-    font-size: 15px;
-    line-height: 1.8;
-    color: #536A80;
+.section-heading p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--blue);
 }
 
-/* 구분선 */
-hr {
-    border: none;
-    border-top: 1px solid #D3D9DF;
-    margin: 40px 0;
-}
+/* 주보 이미지 */
 
-/* 주보 이미지 배치 */
 .bulletin {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
 }
 
 .image-button {
@@ -59,16 +126,63 @@ hr {
     cursor: zoom-in;
 }
 
-/* 주보 이미지 디자인 */
 .bulletin img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(32, 55, 80, 0.09);
+}
+
+/* 인스타그램 */
+
+.social-section {
+    margin-top: 36px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+}
+
+.instagram-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 17px 20px;
+    background-color: var(--navy);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background-color 0.2s;
+}
+
+.instagram-button:hover {
+    background-color: #385570;
+}
+
+/* 하단 */
+
+footer {
+    padding: 8px 24px 32px;
+    text-align: center;
+}
+
+footer p {
+    margin: 6px 0;
+    font-size: 12px;
+    color: var(--blue);
+}
+
+footer .footer-en {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
 }
 
 /* 주보 확대 화면 */
+
 #imageModal {
     position: fixed;
     inset: 0;
@@ -93,7 +207,6 @@ hr {
     background-color: #111111;
 }
 
-/* 확대된 주보 이미지 */
 #modalImage {
     display: block;
     width: auto;
@@ -103,7 +216,6 @@ hr {
     object-fit: contain;
 }
 
-/* 닫기 버튼 */
 #closeModal {
     position: fixed;
     top: 12px;
@@ -119,24 +231,35 @@ hr {
     z-index: 10;
 }
 
-/* 확대 화면에서 배경 스크롤 방지 */
 body.modal-open {
     overflow: hidden;
 }
 
-/* 인스타그램 바로가기 버튼 */
-.instagram-button {
-    display: inline-block;
-    padding: 14px 28px;
-    background-color: #203750;
-    color: #FFFFFF;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 8px;
-    transition: background-color 0.2s;
-}
+/* 모바일 화면 */
 
-.instagram-button:hover {
-    background-color: #385570;
+@media (max-width: 480px) {
+    .hero {
+        padding: 36px 20px 42px;
+    }
+
+    .hero h1 {
+        font-size: 19px;
+        margin-bottom: 30px;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    .slogan {
+        font-size: 13px;
+    }
+
+    main {
+        padding: 30px 18px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
 }
