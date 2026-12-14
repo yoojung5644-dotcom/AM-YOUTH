@@ -118,7 +118,7 @@ main {
     align-items: center;
     justify-content: center;
     gap: 12px;
-    width: 100%;
+    width: 200%;
     padding:15px 20px;
     background-color: var(--navy);
     color: #FFFFFF;
