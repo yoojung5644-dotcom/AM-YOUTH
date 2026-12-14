@@ -221,7 +221,7 @@ main {
 
 /* 하단 푸터 영역 */
 .site-footer {
-    padding-top: 20px;
+    padding-top: 0px;
     padding-bottom: 20px;
     text-align: center;
 }
@@ -231,7 +231,7 @@ main {
     display: block;
     width: 150px;
     height: auto;
-    margin: 0 auto 8px;
+    margin: 0 auto 0px;
 }
 
 /* 저작권 문구 */
