@@ -25,7 +25,6 @@ button {
 }
 
 /* 상단 AM YOUTH */
-
 .brand-header {
     background-color: var(--navy);
     padding: 25px 20px;
@@ -41,7 +40,6 @@ button {
 }
 
 /* 예배 안내 영역 */
-
 .hero {
     background-color: var(--light-blue);
     padding: 25px 20px;
@@ -54,7 +52,6 @@ button {
 }
 
 /* 청년 토요예배 */
-
 .hero h2 {
     margin: 0;
     font-size: 36px;
@@ -63,7 +60,6 @@ button {
 }
 
 /* 구분선 */
-
 .hero-divider {
     width: 36px;
     height: 1px;
@@ -72,7 +68,6 @@ button {
 }
 
 /* 성령으로 함께 지어져가는 청년회 */
-
 .slogan {
     margin: 0;
     font-size: 20px;
@@ -82,7 +77,6 @@ button {
 }
 
 /* (엡 2:21-22) */
-
 .verse {
     margin: 6px 0 0;
     font-size: 18px;
@@ -90,7 +84,6 @@ button {
 }
 
 /* 매주 토요일 오후 3시 30분 */
-
 .worship-time {
     margin: 0;
     font-size: 20px;
@@ -99,7 +92,6 @@ button {
 }
 
 /* 주보 영역 */
-
 main {
     max-width: 800px;
     margin: 0 auto;
@@ -111,7 +103,6 @@ main {
 }
 
 /* 이번 주 주보 */
-
 .section-heading h2 {
     margin: 0 0 10px;
     font-size: 27px;
@@ -120,7 +111,6 @@ main {
 }
 
 /* 주보 확대 안내 문구 */
-
 .section-heading p {
     margin: 0;
     font-size: 12px;
@@ -129,7 +119,6 @@ main {
 }
 
 /* 주보 이미지 간격 */
-
 .bulletin {
     display: flex;
     flex-direction: column;
@@ -137,7 +126,6 @@ main {
 }
 
 /* 주보 이미지 버튼 */
-
 .image-button {
     display: block;
     width: 100%;
@@ -148,7 +136,6 @@ main {
 }
 
 /* 주보 이미지 */
-
 .bulletin img {
     display: block;
     width: 100%;
@@ -158,14 +145,12 @@ main {
 }
 
 /* 인스타그램 영역 */
-
 .social-section {
     margin-top: 32px;
     padding-bottom: 24px;
 }
 
 /* 인스타그램 버튼 */
-
 .instagram-button {
     display: flex;
     align-items: center;
@@ -191,7 +176,6 @@ main {
 }
 
 /* 하단 교회명 */
-
 footer {
     padding: 0 24px 30px;
     text-align: center;
@@ -204,7 +188,6 @@ footer p {
 }
 
 /* 주보 확대 화면 */
-
 #imageModal {
     position: fixed;
     inset: 0;
@@ -239,7 +222,6 @@ footer p {
 }
 
 /* 주보 확대 화면 닫기 버튼 */
-
 #closeModal {
     position: fixed;
     top: 12px;
