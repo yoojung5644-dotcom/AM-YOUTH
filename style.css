@@ -109,7 +109,7 @@ main {
 /* 표어 영역 및 구분선 */
 .motto-section {
     margin-top: 24px;
-    padding-top: 16px;
+    padding-top: 24px;
     border-top: 2px solid var(--navy);
     text-align: left;
 }
