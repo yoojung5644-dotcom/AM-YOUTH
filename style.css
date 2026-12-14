@@ -25,8 +25,8 @@ button {
 /* 상단 예배 안내 영역 */
 .brand-header {
     background-color: var(--navy);
-    padding-top: 5px;
-    padding-bottom: 5px;
+    padding-top: 10px;
+    padding-bottom: 10px;
     padding-left: 20px;
     padding-right: 20px;
     text-align: center;
@@ -36,19 +36,12 @@ button {
     gap: 0px;
 }
 
-/* AM YOUTH */
-.brand-header h1 {
-    margin: 0;
-    color: #FFFFFF;
-    font-size: 16px;
-    font-weight: 300;
-    letter-spacing: 5px;
-    line-height: 1.8;
-}
-
 /* 청년 토요예배 */
-.brand-header h2 {
-    margin: -7px 0 0;
+.brand-header h1 {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
     color: #FFFFFF;
     font-size: 30px;
     font-weight: 700;
@@ -64,10 +57,46 @@ main {
     padding-right: 24px;
 }
 
-/* 주보 영역 */
+/* 환영 영역 */
+.welcome-section {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    padding-left: 0px;
+    padding-right: 0px;
+    text-align: center;
+}
+
+/* WELCOME TO AM YOUTH */
+.welcome-title {
+    margin-top: 0px;
+    margin-bottom: 8px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--navy);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.5;
+}
+
+/* 환영 안내 문구 */
+.welcome-description {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--sub-text);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1.6;
+}
+
+/* 주보 영역 및 구분선 */
 .bulletin-section {
     padding-top: 24px;
     padding-bottom: 24px;
+    border-top: 2px solid var(--navy);
 }
 
 /* 주보 제목 및 안내 영역 */
