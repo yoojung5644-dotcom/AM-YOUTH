@@ -67,6 +67,15 @@ button {
     margin: 16px auto;
 }
 
+/* 매주 토요일 오후 3시 30분 */
+.worship-time {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--navy);
+}
+
+
 /* 성령으로 함께 지어져가는 청년회 */
 .slogan {
     margin: 0;
@@ -83,13 +92,6 @@ button {
     color: var(--sub-text);
 }
 
-/* 매주 토요일 오후 3시 30분 */
-.worship-time {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 500;
-    color: var(--navy);
-}
 
 /* 주보 영역 */
 main {
