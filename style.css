@@ -5,11 +5,9 @@
 
 :root {
     --navy: #304967;
-    --light-blue: #E5EBF2;
     --ivory: #F5F3EE;
     --text: #263E5C;
     --sub-text: #60758D;
-    --divider: #8B9EB5;
 }
 
 body {
@@ -24,74 +22,36 @@ button {
     font-family: inherit;
 }
 
-/* 상단 AM YOUTH */
+/* 상단 예배 안내 영역 */
 .brand-header {
     background-color: var(--navy);
-    padding: 12px 20px;
+    padding: 26px 20px;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
 }
 
+/* AM YOUTH */
 .brand-header h1 {
     margin: 0;
     color: #FFFFFF;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 5px;
-}
-
-/* 예배 안내 영역 */
-.hero {
-    background-color: var(--light-blue);
-    padding: 25px 20px;
-    text-align: center;
-}
-
-.hero-inner {
-    max-width: 800px;
-    margin: 0 auto;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    line-height: 1.2;
 }
 
 /* 청년 토요예배 */
-.hero h2 {
+.brand-header h2 {
     margin: 0;
+    color: #FFFFFF;
     font-size: 32px;
     font-weight: 800;
     letter-spacing: -1.5px;
+    line-height: 1.2;
 }
-
-/* 구분선 */
-.hero-divider {
-    width: 36px;
-    height: 1px;
-    background-color: #8B9EB5;
-    margin: 20px auto;
-}
-
-/* 매주 토요일 오후 3시 30분 */
-.worship-time {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 500;
-    color: var(--navy);
-}
-
-
-/* 성령으로 함께 지어져가는 청년회 */
-.slogan {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 1.7;
-    letter-spacing: -0.5px;
-}
-
-/* (엡 2:21-22) */
-.verse {
-    margin: 6px 0 0;
-    font-size: 18px;
-    color: var(--sub-text);
-}
-
 
 /* 주보 영역 */
 main {
