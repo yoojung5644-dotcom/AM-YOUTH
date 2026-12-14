@@ -109,7 +109,7 @@ main {
 /* 인스타그램 영역 및 구분선 */
 .social-section {
     margin-top: 24px;
-    padding-top: px;
+    padding-top: 16px;
     padding-bottom: 16px;
     border-top: 2px solid var(--navy);
 }
