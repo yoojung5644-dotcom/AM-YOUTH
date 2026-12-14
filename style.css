@@ -40,7 +40,7 @@ button {
     letter-spacing: 5px;
 }
 
-/* 예배 안내 */
+/* 예배 안내 영역 */
 
 .hero {
     background-color: var(--light-blue);
@@ -53,12 +53,16 @@ button {
     margin: 0 auto;
 }
 
+/* 청년 토요예배 */
+
 .hero h2 {
     margin: 0;
     font-size: 36px;
     font-weight: 800;
     letter-spacing: -1.5px;
 }
+
+/* 구분선 */
 
 .hero-divider {
     width: 36px;
@@ -68,7 +72,8 @@ button {
 }
 
 /* 성령으로 함께 지어져가는 청년회 */
-.slogan { 
+
+.slogan {
     margin: 0;
     font-size: 20px;
     font-weight: 500;
@@ -77,6 +82,7 @@ button {
 }
 
 /* (엡 2:21-22) */
+
 .verse {
     margin: 6px 0 0;
     font-size: 18px;
@@ -84,6 +90,7 @@ button {
 }
 
 /* 매주 토요일 오후 3시 30분 */
+
 .worship-time {
     margin: 0;
     font-size: 20px;
@@ -103,12 +110,16 @@ main {
     margin-bottom: 22px;
 }
 
+/* 이번 주 주보 */
+
 .section-heading h2 {
     margin: 0 0 10px;
     font-size: 27px;
     font-weight: 800;
     letter-spacing: -1px;
 }
+
+/* 주보 확대 안내 문구 */
 
 .section-heading p {
     margin: 0;
@@ -117,11 +128,15 @@ main {
     color: var(--sub-text);
 }
 
+/* 주보 이미지 간격 */
+
 .bulletin {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
+
+/* 주보 이미지 버튼 */
 
 .image-button {
     display: block;
@@ -132,6 +147,8 @@ main {
     cursor: zoom-in;
 }
 
+/* 주보 이미지 */
+
 .bulletin img {
     display: block;
     width: 100%;
@@ -140,12 +157,14 @@ main {
     box-shadow: 0 4px 16px rgba(48, 73, 103, 0.08);
 }
 
-/* 인스타그램 */
+/* 인스타그램 영역 */
 
 .social-section {
     margin-top: 32px;
     padding-bottom: 24px;
 }
+
+/* 인스타그램 버튼 */
 
 .instagram-button {
     display: flex;
@@ -219,6 +238,8 @@ footer p {
     object-fit: contain;
 }
 
+/* 주보 확대 화면 닫기 버튼 */
+
 #closeModal {
     position: fixed;
     top: 12px;
@@ -236,45 +257,4 @@ footer p {
 
 body.modal-open {
     overflow: hidden;
-}
-
-/* 모바일 화면 */
-
-@media (max-width: 480px) {
-
-    .brand-header {
-        padding: 22px 16px;
-    }
-
-    .brand-header h1 {
-        font-size: 21px;
-    }
-
-    .hero {
-        padding: 32px 16px;
-    }
-
-    .hero h2 {
-        font-size: 32px;
-    }
-
-    .slogan {
-        font-size: 14px;
-    }
-
-    .verse {
-        font-size: 12px;
-    }
-
-    .worship-time {
-        font-size: 14px;
-    }
-
-    main {
-        padding: 28px 18px 0;
-    }
-
-    .section-heading h2 {
-        font-size: 25px;
-    }
 }
