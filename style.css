@@ -101,7 +101,7 @@ main {
 /* 주보 영역 및 구분선 */
 .bulletin-section {
     padding-top: 24px;
-    padding-bottom: 24px;
+    padding-bottom: 40px;
     border-top: 2px solid var(--navy);
 }
 
