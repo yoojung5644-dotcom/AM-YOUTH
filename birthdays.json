@@ -1,6 +1,22 @@
 {
-    "bulletinDate": "2026.12.12.",
-    "startDate": "2026-12-12",
-    "endDate": "2026-12-18",
-    "birthdays": []
+    "bulletinDate": "2027.01.02.",
+    "startDate": "2027-01-01",
+    "endDate": "2027-01-08",
+    "birthdays": [
+        {
+            "name": "전상민",
+            "date": "2027-01-02",
+            "displayDate": "1월 2일"
+        },
+        {
+            "name": "김광훈",
+            "date": "2027-01-07",
+            "displayDate": "1월 7일"
+        },
+        {
+            "name": "홍재민",
+            "date": "2027-01-07",
+            "displayDate": "1월 7일"
+        }
+    ]
 }
