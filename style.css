@@ -278,7 +278,7 @@ main {
 
 /* 청년회 표어 */
 .motto-text {
-    margin: 0 0 20px;
+    margin: 0 0 10px;
     color: var(--navy);
     font-size: 21px;
     font-weight: 700;
