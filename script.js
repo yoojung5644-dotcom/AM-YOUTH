@@ -27,13 +27,143 @@ async function loadBulletin() {
         bulletinFront.src = bulletin.images[0];
         bulletinBack.src = bulletin.images[1];
 
-        // 생일 정보 확인을 위해 주보 날짜 반환
+        // 행사 및 생일 정보 확인을 위해 주보 날짜 반환
         return bulletin.date;
 
     } catch (error) {
         console.error("주보 자동 업데이트 실패:", error);
         return null;
     }
+}
+
+
+// 청년회 행사 자동 불러오기
+async function loadEvents(bulletinDate) {
+
+    const eventSection = document.getElementById("eventSection");
+    const eventList = document.getElementById("eventList");
+
+    eventSection.hidden = true;
+    eventList.replaceChildren();
+
+    // 주보 정보를 불러오지 못한 경우 행사 영역 숨김
+    if (!bulletinDate) return;
+
+    try {
+
+        const response = await fetch("events.json", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("행사 정보를 불러올 수 없습니다.");
+        }
+
+        const events = await response.json();
+
+        if (!Array.isArray(events)) {
+            throw new Error("행사 정보가 올바르지 않습니다.");
+        }
+
+        // 주보 날짜 형식 확인
+        if (!/^\d{4}\.\d{2}\.\d{2}\.$/.test(bulletinDate)) {
+            throw new Error("주보 날짜 형식이 올바르지 않습니다.");
+        }
+
+        // 주보 날짜를 행사 날짜와 동일한 형식으로 변환
+        // 2027.01.02. → 2027-01-02
+        const referenceDate = bulletinDate
+            .replace(/\.$/, "")
+            .replace(/\./g, "-");
+
+        // 주보 날짜 기준 지난 행사 제외 및 날짜순 정렬
+        const activeEvents = events
+            .filter(event =>
+                event.date >= referenceDate &&
+                Array.isArray(event.images) &&
+                event.images.length > 0
+            )
+            .sort((a, b) =>
+                (a.date + " " + a.time).localeCompare(
+                    b.date + " " + b.time
+                )
+            );
+
+        // 등록된 행사가 없으면 행사 영역 숨김
+        if (activeEvents.length === 0) {
+            eventSection.hidden = true;
+            return;
+        }
+
+        activeEvents.forEach(event => {
+
+            // 개별 행사 영역 생성
+            const eventItem = document.createElement("div");
+            eventItem.className = "event-item";
+
+            // 행사별 이미지 그룹 설정
+            eventItem.setAttribute("data-gallery", "");
+
+            // 포스터 영역 생성
+            const eventGrid = document.createElement("div");
+            eventGrid.className = "event-grid";
+
+            // 포스터가 한 장인 경우
+            if (event.images.length === 1) {
+                eventGrid.classList.add("single-image");
+            }
+
+            // 행사 포스터 자동 생성
+            event.images.forEach((src, index) => {
+
+                const button = document.createElement("button");
+
+                button.className = "image-button";
+                button.type = "button";
+
+                const image = document.createElement("img");
+
+                image.src = src;
+                image.alt =
+                    `${event.name} 포스터 ${index + 1}`;
+
+                button.appendChild(image);
+                eventGrid.appendChild(button);
+
+            });
+
+            // 행사 이름 생성
+            const eventName = document.createElement("h3");
+
+            eventName.className = "event-name";
+            eventName.textContent = event.name;
+
+            // 행사 날짜 및 시간 생성
+            const eventDate = document.createElement("p");
+
+            eventDate.className = "event-date";
+            eventDate.textContent = event.displayDate;
+
+            // 행사 영역에 추가
+            eventItem.appendChild(eventGrid);
+            eventItem.appendChild(eventName);
+            eventItem.appendChild(eventDate);
+
+            eventList.appendChild(eventItem);
+
+        });
+
+        // 등록된 행사 표시
+        eventSection.hidden = false;
+
+    } catch (error) {
+
+        eventSection.hidden = true;
+
+        console.error("행사 자동 업데이트 실패:", error);
+
+    }
+
 }
 
 
@@ -134,136 +264,16 @@ async function loadBirthdays(bulletinDate) {
 }
 
 
-// 청년회 행사 자동 불러오기
-async function loadEvents() {
-
-    const eventSection = document.getElementById("eventSection");
-    const eventList = document.getElementById("eventList");
-
-    try {
-
-        const response = await fetch("events.json", {
-            cache: "no-store"
-        });
-
-        if (!response.ok) {
-            throw new Error("행사 정보를 불러올 수 없습니다.");
-        }
-
-        const events = await response.json();
-
-        if (!Array.isArray(events)) {
-            throw new Error("행사 정보가 올바르지 않습니다.");
-        }
-
-        // 한국 시간 기준 오늘 날짜
-        const today = new Intl.DateTimeFormat("sv-SE", {
-            timeZone: "Asia/Seoul",
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit"
-        }).format(new Date());
-
-        // 지난 행사 제외 및 날짜순 정렬
-        const activeEvents = events
-            .filter(event =>
-                event.date >= today &&
-                Array.isArray(event.images) &&
-                event.images.length > 0
-            )
-            .sort((a, b) =>
-                (a.date + " " + a.time).localeCompare(
-                    b.date + " " + b.time
-                )
-            );
-
-        eventList.replaceChildren();
-
-        // 등록된 행사가 없으면 행사 영역 숨김
-        if (activeEvents.length === 0) {
-            eventSection.hidden = true;
-            return;
-        }
-
-        activeEvents.forEach(event => {
-
-            // 개별 행사 영역 생성
-            const eventItem = document.createElement("div");
-            eventItem.className = "event-item";
-
-            // 행사별 이미지 그룹 설정
-            eventItem.setAttribute("data-gallery", "");
-
-            // 포스터 영역 생성
-            const eventGrid = document.createElement("div");
-            eventGrid.className = "event-grid";
-
-            // 포스터가 한 장인 경우
-            if (event.images.length === 1) {
-                eventGrid.classList.add("single-image");
-            }
-
-            // 행사 포스터 자동 생성
-            event.images.forEach((src, index) => {
-
-                const button = document.createElement("button");
-
-                button.className = "image-button";
-                button.type = "button";
-
-                const image = document.createElement("img");
-
-                image.src = src;
-                image.alt =
-                    `${event.name} 포스터 ${index + 1}`;
-
-                button.appendChild(image);
-                eventGrid.appendChild(button);
-
-            });
-
-            // 행사 이름 생성
-            const eventName = document.createElement("h3");
-
-            eventName.className = "event-name";
-            eventName.textContent = event.name;
-
-            // 행사 날짜 및 시간 생성
-            const eventDate = document.createElement("p");
-
-            eventDate.className = "event-date";
-            eventDate.textContent = event.displayDate;
-
-            // 행사 영역에 추가
-            eventItem.appendChild(eventGrid);
-            eventItem.appendChild(eventName);
-            eventItem.appendChild(eventDate);
-
-            eventList.appendChild(eventItem);
-
-        });
-
-        // 등록된 행사 표시
-        eventSection.hidden = false;
-
-    } catch (error) {
-
-        eventSection.hidden = true;
-
-        console.error("행사 자동 업데이트 실패:", error);
-
-    }
-
-}
-
-
-// 홈페이지 접속 시 최신 주보 및 생일 불러오기
+// 홈페이지 접속 시 최신 주보, 행사 및 생일 불러오기
 loadBulletin().then(bulletinDate => {
-    loadBirthdays(bulletinDate);
-});
 
-// 홈페이지 접속 시 행사 불러오기
-loadEvents();
+    // 주보 날짜 기준 행사 불러오기
+    loadEvents(bulletinDate);
+
+    // 주보 날짜 기준 생일 불러오기
+    loadBirthdays(bulletinDate);
+
+});
 
 
 // 이미지 확대 화면 요소
