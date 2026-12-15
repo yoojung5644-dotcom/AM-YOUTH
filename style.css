@@ -1206,3 +1206,135 @@ body.modal-open {
 .dream-card .mokjang-members {
     transform: translateX(0.3em);
 }
+
+/* ======================================== */
+/* 추가: 팀 소개 페이지 */
+/* ======================================== */
+
+
+/* 팀 소개 전체 본문 영역 */
+.team-main {
+    padding-top: 30px;
+    padding-bottom: 0px;
+}
+
+
+/* 2027 AM YOUTH */
+.team-page-title {
+    margin-top: 0px;
+    margin-bottom: 20px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* 팀 카드 2열 배치 및 간격 */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 12px;
+}
+
+
+/* 개별 팀 카드 */
+.team-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 164px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-left: 12px;
+    padding-right: 12px;
+    background-color: #EAE7DF;
+    border-radius: 12px;
+}
+
+
+/* 절기팀 가로 전체 배치 */
+.team-full-card {
+    grid-column: 1 / -1;
+}
+
+
+/* 팀 이름 및 상단 영역 가운데 정렬 */
+.team-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+/* 팀 이름과 팀장·부팀장 사이 구분선 */
+.team-divider {
+    width: 100%;
+    height: 1px;
+    flex-shrink: 0;
+    background-color: #CCCAC1;
+}
+
+
+/* 팀장·부팀장 전체 영역 가운데 정렬 */
+.team-members {
+    display: grid;
+    flex: 1;
+    grid-template-columns: auto auto;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    row-gap: 10px;
+    column-gap: 8px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+
+/* 개별 직책 및 이름 배치 */
+.team-member {
+    display: contents;
+}
+
+
+/* 팀장·부팀장 직책 */
+.team-role {
+    color: var(--sub-text);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1.5;
+    text-align: left;
+    white-space: nowrap;
+}
+
+
+/* 팀장·부팀장 이름 */
+.team-member-name {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    line-height: 1.5;
+    text-align: left;
+    white-space: nowrap;
+}
