@@ -1,4 +1,43 @@
 
+// 최신 주보 날짜 및 이미지 자동 불러오기
+async function loadBulletin() {
+    try {
+        const response = await fetch("bulletin.json", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("주보 정보를 불러올 수 없습니다.");
+        }
+
+        const bulletin = await response.json();
+
+        if (
+            !bulletin.date ||
+            !Array.isArray(bulletin.images) ||
+            bulletin.images.length !== 2
+        ) {
+            throw new Error("주보 정보가 올바르지 않습니다.");
+        }
+
+        const bulletinDate = document.getElementById("bulletinDate");
+        const bulletinFront = document.getElementById("bulletinFront");
+        const bulletinBack = document.getElementById("bulletinBack");
+
+        bulletinDate.textContent = bulletin.date;
+        bulletinFront.src = bulletin.images[0];
+        bulletinBack.src = bulletin.images[1];
+
+    } catch (error) {
+        console.error("주보 자동 업데이트 실패:", error);
+    }
+}
+
+// 홈페이지 접속 시 최신 주보 불러오기
+loadBulletin();
+
+
+// 이미지 확대 화면 요소
 const imageButtons = document.querySelectorAll(".image-button");
 const modal = document.getElementById("imageModal");
 const modalImage = document.getElementById("modalImage");
