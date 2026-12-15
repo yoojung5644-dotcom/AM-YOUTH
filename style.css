@@ -1168,7 +1168,7 @@ body.modal-open {
     grid-template-columns: auto auto;
     align-content: baseline;
     justify-content: center;
-    align-items: center;
+    align-items: baseline;
     row-gap: 6px;
     column-gap: 10px;
     padding-top: 16px;
