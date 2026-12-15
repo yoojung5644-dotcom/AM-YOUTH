@@ -1178,36 +1178,37 @@ body.modal-open {
 
 /* 개별 직책 및 이름 배치 */
 .mokjang-member {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 42px 100px;
     align-items: center;
+    column-gap: 8px;
     justify-content: center;
-    gap: 12px;
+    width: 150px;
     white-space: nowrap;
 }
 
 /* 목자·총무 직책 */
 .member-role {
-    display: inline-block;
-    flex-shrink: 0;
-    width: 30px;
+    display: block;
+    width: 42px;
     color: var(--sub-text);
     font-size: 17px;
     font-weight: 400;
     letter-spacing: -0.5px;
     line-height: 1.5;
-    text-align: center;
+    text-align: left;
     white-space: nowrap;
 }
 
-
 /* 목자·총무 이름 */
 .member-name {
+    display: block;
+    width: 100px;
     color: var(--navy);
     font-size: 18px;
     font-weight: 500;
     letter-spacing: -0.5px;
-    line-height: 1.0;
+    line-height: 1.5;
     text-align: center;
     white-space: nowrap;
 }
