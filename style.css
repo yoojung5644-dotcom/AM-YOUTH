@@ -430,8 +430,8 @@ main {
 
 /* SNS 영역 및 구분선 */
 .social-section {
-    padding-top: 40px;
-    padding-bottom: 16px;
+    padding-top: 30px;
+    padding-bottom: 30px;
     border-top: 2px solid var(--navy);
 }
 
@@ -449,10 +449,10 @@ main {
 
 /* SNS 안내 문구 */
 .social-description {
-    margin: 0 0 18px;
+    margin: 0 0 20px;
     color: var(--sub-text);
     font-size: 16px;
-    line-height: 1.2;
+    line-height: 1.5;
     text-align: center;
 }
 
@@ -465,7 +465,7 @@ main {
     justify-content: center;
     gap: 12px;
     width: 100%;
-    padding: 15px 20px;
+    padding: 13px 20px;
     background-color: var(--navy);
     color: #FFFFFF;
     font-size: 16px;
@@ -499,7 +499,7 @@ main {
 /* 하단 푸터 영역 */
 .site-footer {
     padding-top: 0px;
-    padding-bottom: 20px;
+    padding-bottom: 24px;
     text-align: center;
 }
 
@@ -507,10 +507,10 @@ main {
 /* 청년회 로고 */
 .footer-logo {
     display: inline-block;
-    width: 150px;
+    width: 140px;
     height: auto;
-    margin-top: -10px;
-    margin-bottom: -8px;
+    margin-top: 0px;
+    margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
     vertical-align: top;
@@ -521,7 +521,7 @@ main {
 .copyright {
     margin: 0;
     color: var(--sub-text);
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 1.5;
 }
