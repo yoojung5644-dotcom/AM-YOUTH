@@ -1,4 +1,3 @@
-
 // 최신 주보 날짜 및 이미지 자동 불러오기
 async function loadBulletin() {
     try {
@@ -33,12 +32,136 @@ async function loadBulletin() {
     }
 }
 
-// 홈페이지 접속 시 최신 주보 불러오기
+
+// 청년회 행사 자동 불러오기
+async function loadEvents() {
+
+    const eventSection = document.getElementById("eventSection");
+    const eventList = document.getElementById("eventList");
+
+    try {
+
+        const response = await fetch("events.json", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("행사 정보를 불러올 수 없습니다.");
+        }
+
+        const events = await response.json();
+
+        if (!Array.isArray(events)) {
+            throw new Error("행사 정보가 올바르지 않습니다.");
+        }
+
+        // 한국 시간 기준 오늘 날짜
+        const today = new Intl.DateTimeFormat("sv-SE", {
+            timeZone: "Asia/Seoul",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }).format(new Date());
+
+        // 지난 행사 제외 및 날짜순 정렬
+        const activeEvents = events
+            .filter(event =>
+                event.date >= today &&
+                Array.isArray(event.images) &&
+                event.images.length > 0
+            )
+            .sort((a, b) =>
+                (a.date + " " + a.time).localeCompare(
+                    b.date + " " + b.time
+                )
+            );
+
+        eventList.replaceChildren();
+
+        // 등록된 행사가 없으면 행사 영역 숨김
+        if (activeEvents.length === 0) {
+            eventSection.hidden = true;
+            return;
+        }
+
+        activeEvents.forEach(event => {
+
+            // 개별 행사 영역 생성
+            const eventItem = document.createElement("div");
+            eventItem.className = "event-item";
+
+            // 행사별 이미지 그룹 설정
+            eventItem.setAttribute("data-gallery", "");
+
+            // 포스터 영역 생성
+            const eventGrid = document.createElement("div");
+            eventGrid.className = "event-grid";
+
+            // 포스터가 한 장인 경우
+            if (event.images.length === 1) {
+                eventGrid.classList.add("single-image");
+            }
+
+            // 행사 포스터 자동 생성
+            event.images.forEach((src, index) => {
+
+                const button = document.createElement("button");
+
+                button.className = "image-button";
+                button.type = "button";
+
+                const image = document.createElement("img");
+
+                image.src = src;
+                image.alt =
+                    `${event.name} 포스터 ${index + 1}`;
+
+                button.appendChild(image);
+                eventGrid.appendChild(button);
+
+            });
+
+            // 행사 이름 생성
+            const eventName = document.createElement("h3");
+
+            eventName.className = "event-name";
+            eventName.textContent = event.name;
+
+            // 행사 날짜 및 시간 생성
+            const eventDate = document.createElement("p");
+
+            eventDate.className = "event-date";
+            eventDate.textContent = event.displayDate;
+
+            // 행사 영역에 추가
+            eventItem.appendChild(eventGrid);
+            eventItem.appendChild(eventName);
+            eventItem.appendChild(eventDate);
+
+            eventList.appendChild(eventItem);
+
+        });
+
+        // 등록된 행사 표시
+        eventSection.hidden = false;
+
+    } catch (error) {
+
+        eventSection.hidden = true;
+
+        console.error("행사 자동 업데이트 실패:", error);
+
+    }
+
+}
+
+
+// 홈페이지 접속 시 최신 주보 및 행사 불러오기
 loadBulletin();
+loadEvents();
 
 
 // 이미지 확대 화면 요소
-const imageButtons = document.querySelectorAll(".image-button");
 const modal = document.getElementById("imageModal");
 const modalImage = document.getElementById("modalImage");
 const closeModal = document.getElementById("closeModal");
@@ -79,11 +202,13 @@ let pinchImageY = 0;
 
 const pointers = new Map();
 
+
 // 이미지 확대 및 이동 적용
 function updateTransform() {
     modalImage.style.transform =
         `translate(${translateX}px, ${translateY}px) scale(${scale})`;
 }
+
 
 // 이미지 확대 상태 초기화
 function resetZoom() {
@@ -102,6 +227,7 @@ function resetZoom() {
     pointers.clear();
     updateTransform();
 }
+
 
 // 이미지 이동 범위 제한
 function limitPosition() {
@@ -148,6 +274,7 @@ function limitPosition() {
     }
 }
 
+
 // 이미지 위치 보정 및 적용
 function applyTransform() {
     if (scale === MIN_SCALE) {
@@ -161,6 +288,7 @@ function applyTransform() {
     limitPosition();
     updateTransform();
 }
+
 
 // 사진 이동 버튼 및 번호 갱신
 function updateNavigation() {
@@ -178,6 +306,7 @@ function updateNavigation() {
     imageCounter.textContent =
         `${currentIndex + 1} / ${currentImages.length}`;
 }
+
 
 // 현재 사진 표시
 function showImage(index) {
@@ -197,48 +326,59 @@ function showImage(index) {
     updateNavigation();
 }
 
+
 // 이전 사진으로 이동
 function showPreviousImage() {
     showImage(currentIndex - 1);
 }
+
 
 // 다음 사진으로 이동
 function showNextImage() {
     showImage(currentIndex + 1);
 }
 
+
 // 이미지 확대 화면 열기
-imageButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        const image = button.querySelector("img");
+// 자동 생성된 행사 포스터도 클릭 가능
+document.addEventListener("click", event => {
 
-        if (!image) return;
+    const button = event.target.closest(".image-button");
 
-        // 주보 및 개별 행사별 사진 그룹 설정
-        const group = button.closest(
-            "[data-gallery], .bulletin, .event-item"
-        );
+    if (!button) return;
 
-        currentImages = group
-            ? Array.from(
-                group.querySelectorAll(".image-button img")
-            )
-            : [image];
+    const image = button.querySelector("img");
 
-        currentIndex = currentImages.indexOf(image);
+    if (!image) return;
 
-        showImage(currentIndex);
+    // 주보 및 개별 행사별 사진 그룹 설정
+    const group = button.closest(
+        "[data-gallery], .bulletin, .event-item"
+    );
 
-        modal.showModal();
-        document.body.classList.add("modal-open");
-    });
+    currentImages = group
+        ? Array.from(
+            group.querySelectorAll(".image-button img")
+        )
+        : [image];
+
+    currentIndex = currentImages.indexOf(image);
+
+    showImage(currentIndex);
+
+    modal.showModal();
+    document.body.classList.add("modal-open");
+
 });
+
 
 // 이전 사진 버튼
 prevImage.addEventListener("click", showPreviousImage);
 
+
 // 다음 사진 버튼
 nextImage.addEventListener("click", showNextImage);
+
 
 // 더블 탭 위치 기준 확대 및 축소
 function toggleZoom(x, y) {
@@ -263,6 +403,7 @@ function toggleZoom(x, y) {
     }
 }
 
+
 // 두 손가락 사이 거리 계산
 function getPinchDistance() {
     const [first, second] = [...pointers.values()];
@@ -273,6 +414,7 @@ function getPinchDistance() {
     );
 }
 
+
 // 두 손가락 중심 좌표 계산
 function getPinchCenter() {
     const [first, second] = [...pointers.values()];
@@ -282,6 +424,7 @@ function getPinchCenter() {
         y: (first.y + second.y) / 2
     };
 }
+
 
 // 핀치 줌 시작
 function startPinch() {
@@ -301,6 +444,7 @@ function startPinch() {
     hasMoved = true;
     lastTap = 0;
 }
+
 
 // 이미지 터치 시작
 modalImage.addEventListener("pointerdown", event => {
@@ -334,6 +478,7 @@ modalImage.addEventListener("pointerdown", event => {
         startPinch();
     }
 });
+
 
 // 이미지 드래그 및 핀치 줌
 modalImage.addEventListener("pointermove", event => {
@@ -393,6 +538,7 @@ modalImage.addEventListener("pointermove", event => {
 
     applyTransform();
 });
+
 
 // 이미지 터치 종료
 modalImage.addEventListener("pointerup", event => {
@@ -466,6 +612,7 @@ modalImage.addEventListener("pointerup", event => {
     }
 });
 
+
 // 이미지 터치 취소
 modalImage.addEventListener("pointercancel", event => {
     pointers.delete(event.pointerId);
@@ -485,15 +632,18 @@ modalImage.addEventListener("pointercancel", event => {
     }
 });
 
+
 // 기본 이미지 드래그 방지
 modalImage.addEventListener("dragstart", event => {
     event.preventDefault();
 });
 
+
 // 닫기 버튼
 closeModal.addEventListener("click", () => {
     modal.close();
 });
+
 
 // 이미지 바깥 영역 클릭
 modal.addEventListener("click", event => {
@@ -501,6 +651,7 @@ modal.addEventListener("click", event => {
         modal.close();
     }
 });
+
 
 // 확대 상태 초기화 및 배경 스크롤 복구
 modal.addEventListener("close", () => {
