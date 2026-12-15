@@ -1030,7 +1030,7 @@ body.modal-open {
 /* 목장 소개 전체 본문 영역 */
 .mokjang-main {
     padding-top: 30px;
-    padding-bottom: 0px;
+    padding-bottom: 30px;
 }
 
 
