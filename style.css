@@ -425,6 +425,47 @@ main {
     line-height: 1.6;
 }
 
+/* AM청년회 비전 */
+.vision-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    border-top: 2px solid var(--navy);
+}
+
+.vision-title {
+    margin: 0 0 18px;
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+.vision-content {
+    border-left: 3px solid var(--navy);
+    padding-left: 16px;
+}
+
+.vision-content + .vision-content {
+    margin-top: 24px;
+}
+
+.vision-name {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.vision-description {
+    margin: 0;
+    color: var(--sub-text);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1.6;
+}
 
 /* 표어 영역 및 구분선 */
 .motto-section {
