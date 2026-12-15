@@ -1169,7 +1169,7 @@ body.modal-open {
     align-content: center;
     justify-content: center;
     align-items: baseline;
-    row-gap: 6px;
+    row-gap: 4px;
     column-gap: 10px;
     padding-top: 8px;
     padding-bottom: 12px;
