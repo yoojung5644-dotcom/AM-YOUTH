@@ -148,7 +148,7 @@ main {
     gap: 30px;
 }
 
-/* 주보 이미지 버튼 */
+/* 이미지 확대 버튼 */
 .image-button {
     display: block;
     width: 100%;
@@ -165,6 +165,77 @@ main {
     height: auto;
     border-radius: 10px;
     box-shadow: 0 4px 16px rgba(48, 73, 103, 0.08);
+}
+
+/* 청년회 행사 안내 영역 및 구분선 */
+.event-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    padding-left: 0px;
+    padding-right: 0px;
+    border-top: 2px solid var(--navy);
+}
+
+/* 청년회 행사 안내 제목 */
+.event-title {
+    margin-top: 0px;
+    margin-bottom: 18px;
+    margin-left: 0px;
+    margin-right: 0px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+/* 개별 행사 안내 영역 */
+.event-item {
+    min-width: 0;
+    text-align: center;
+}
+
+/* 행사 포스터 배치 및 간격 */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 16px;
+    row-gap: 16px;
+}
+
+/* 행사 포스터 이미지 */
+.event-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(48, 73, 103, 0.08);
+}
+
+/* 행사 명칭 */
+.event-name {
+    margin-top: 14px;
+    margin-bottom: 4px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.5;
+}
+
+/* 행사 날짜 */
+.event-date {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--sub-text);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1.5;
 }
 
 /* 예배 안내 영역 및 구분선 */
@@ -383,7 +454,7 @@ main {
     line-height: 1.5;
 }
 
-/* 주보 확대 화면 */
+/* 이미지 확대 화면 */
 #imageModal {
     position: fixed;
     inset: 0;
@@ -402,19 +473,19 @@ main {
     touch-action: none;
 }
 
-/* 주보 확대 화면 중앙 배치 */
+/* 이미지 확대 화면 중앙 배치 */
 #imageModal[open] {
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* 주보 확대 화면 배경 */
+/* 이미지 확대 화면 배경 */
 #imageModal::backdrop {
     background-color: #111111;
 }
 
-/* 확대된 주보 이미지 */
+/* 확대된 이미지 */
 #modalImage {
     display: block;
     width: 100%;
@@ -428,7 +499,7 @@ main {
     -webkit-user-drag: none;
 }
 
-/* 주보 확대 화면 닫기 버튼 */
+/* 이미지 확대 화면 닫기 버튼 */
 #closeModal {
     position: fixed;
     top: 12px;
@@ -469,7 +540,7 @@ main {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-/* 주보 확대 화면에서 배경 스크롤 방지 */
+/* 이미지 확대 화면에서 배경 스크롤 방지 */
 body.modal-open {
     overflow: hidden;
 }
