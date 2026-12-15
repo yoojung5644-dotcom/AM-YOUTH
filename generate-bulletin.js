@@ -28,9 +28,10 @@ const birthdaysOutputPath = path.join(
 const deployFiles = [
     "index.html",
     "newcomer.html",
+    "pastor.html",
+    "leaders.html",
     "mokjang.html",
     "team.html",
-    "leaders.html",
     "style.css",
     "script.js",
     "generate-bulletin.js",
@@ -977,9 +978,11 @@ async function start() {
 
         const watchedFiles = [
             "index.html",
+            "newcomer.html",
+            "pastor.html",
+            "leaders.html",
             "mokjang.html",
             "team.html",
-            "leaders.html",
             "style.css",
             "script.js",
             "birthdays.xlsx"
