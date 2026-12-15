@@ -29,6 +29,7 @@ const deployFiles = [
     "index.html",
     "mokjang.html",
     "team.html",
+    "leaders.html",
     "style.css",
     "script.js",
     "generate-bulletin.js",
@@ -977,6 +978,7 @@ async function start() {
             "index.html",
             "mokjang.html",
             "team.html",
+            "leaders.html",
             "style.css",
             "script.js",
             "birthdays.xlsx"
