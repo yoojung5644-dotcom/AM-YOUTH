@@ -296,7 +296,7 @@ main {
 
 /* SNS 영역 및 구분선 */
 .social-section {
-    padding-top: 16px;
+    padding-top: 40px;
     padding-bottom: 16px;
     border-top: 2px solid var(--navy);
 }
