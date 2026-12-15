@@ -1436,3 +1436,9 @@ body.modal-open {
     line-height: 1.5;
     text-align: center;
 }
+
+/* 새가족 안내 페이지 */
+.newcomer-main {
+    padding-top: 30px;
+    padding-bottom: 0px;
+}
