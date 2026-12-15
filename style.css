@@ -1030,14 +1030,14 @@ body.modal-open {
 /* 목장 소개 전체 본문 영역 */
 .mokjang-main {
     padding-top: 30px;
-    padding-bottom: 30px;
+    padding-bottom: 0px;
 }
 
 
 /* 2027 AM YOUTH */
 .mokjang-page-title {
     margin-top: 0px;
-    margin-bottom: 30px;
+    margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
     color: var(--navy);
