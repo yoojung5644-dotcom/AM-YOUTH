@@ -1,22 +1,22 @@
 {
-    "bulletinDate": "2027.01.02.",
-    "startDate": "2027-01-01",
-    "endDate": "2027-01-08",
+    "bulletinDate": "2027.01.09.",
+    "startDate": "2027-01-09",
+    "endDate": "2027-01-15",
     "birthdays": [
         {
-            "name": "전상민",
-            "date": "2027-01-02",
-            "displayDate": "1월 2일"
+            "name": "고한별",
+            "date": "2027-01-10",
+            "displayDate": "1월 10일"
         },
         {
-            "name": "김광훈",
-            "date": "2027-01-07",
-            "displayDate": "1월 7일"
+            "name": "정창진",
+            "date": "2027-01-11",
+            "displayDate": "1월 11일"
         },
         {
-            "name": "홍재민",
-            "date": "2027-01-07",
-            "displayDate": "1월 7일"
+            "name": "강은주",
+            "date": "2027-01-15",
+            "displayDate": "1월 15일"
         }
     ]
 }
