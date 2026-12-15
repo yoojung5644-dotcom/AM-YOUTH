@@ -1,9 +1,24 @@
 
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
-const imagesDir = path.join(__dirname, "images");
-const outputPath = path.join(__dirname, "bulletin.json");
+const rootDir = __dirname;
+const imagesDir = path.join(rootDir, "images");
+const outputPath = path.join(rootDir, "bulletin.json");
+
+const watchMode = process.argv.includes("--watch");
+
+const deployFiles = [
+    "index.html",
+    "style.css",
+    "script.js",
+    "images"
+];
+
+let timer;
+let isDeploying = false;
+let deploymentStopped = false;
 
 // 최신 주보 정보 생성
 function generateBulletin() {
@@ -11,8 +26,8 @@ function generateBulletin() {
     const files = fs.readdirSync(imagesDir);
     const bulletins = {};
 
-    // 주보 파일명 확인 및 날짜별 분류
     files.forEach(file => {
+
         const match = file.match(
             /^(\d{6}) ([12])\.(jpg|jpeg|png|webp)$/i
         );
@@ -27,9 +42,10 @@ function generateBulletin() {
         }
 
         bulletins[date][page] = file;
+
     });
 
-    // 앞면과 뒷면이 모두 있는 주보 검색
+    // 앞면과 뒷면이 모두 등록된 주보 검색
     const dates = Object.keys(bulletins)
         .filter(date =>
             bulletins[date]["1"] &&
@@ -37,19 +53,16 @@ function generateBulletin() {
         )
         .sort((a, b) => b.localeCompare(a));
 
-    // 등록된 주보 확인
     if (dates.length === 0) {
         throw new Error("등록된 주보가 없습니다.");
     }
 
     const latestDate = dates[0];
 
-    // 날짜 표시 형식 변환
     const year = "20" + latestDate.slice(0, 2);
     const month = latestDate.slice(2, 4);
     const day = latestDate.slice(4, 6);
 
-    // 최신 주보 정보 생성
     const bulletin = {
         date: `${year}.${month}.${day}.`,
         images: [
@@ -60,40 +73,173 @@ function generateBulletin() {
 
     const content = JSON.stringify(bulletin, null, 4);
 
-    // 변경된 경우에만 파일 갱신
+    // 주보 정보가 변경된 경우에만 갱신
     if (
         !fs.existsSync(outputPath) ||
         fs.readFileSync(outputPath, "utf8") !== content
     ) {
+
         fs.writeFileSync(outputPath, content, "utf8");
 
         console.log("최신 주보:", bulletin.date);
         console.log("주보 정보 업데이트 완료");
+
     }
 }
 
-// 최초 실행
+// Git 명령 실행
+function git(args) {
+
+    return execFileSync("git", args, {
+        cwd: rootDir,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"]
+    }).trim();
+
+}
+
+// GitHub 자동 업로드
+function deployWebsite() {
+
+    if (isDeploying || deploymentStopped) return;
+
+    isDeploying = true;
+
+    try {
+
+        // main 브랜치에서만 자동 배포
+        if (git(["branch", "--show-current"]) !== "main") {
+            throw new Error("현재 브랜치가 main이 아닙니다.");
+        }
+
+        // 병합 충돌 확인
+        if (git(["diff", "--name-only", "--diff-filter=U"])) {
+            throw new Error("Git 병합 충돌이 발생했습니다.");
+        }
+
+        // 수동 스테이징된 파일 보호
+        if (git(["diff", "--cached", "--name-only"])) {
+            throw new Error("수동 스테이징된 파일이 있습니다.");
+        }
+
+        // 원격 저장소 상태 확인
+        git(["fetch", "origin"]);
+
+        const behind = Number(
+            git(["rev-list", "--count", "HEAD..origin/main"])
+        );
+
+        if (behind > 0) {
+            throw new Error("Git Pull이 필요합니다.");
+        }
+
+        // 지정된 웹사이트 파일만 스테이징
+        git(["add", "-A", "--", ...deployFiles]);
+
+        const changes = git([
+            "diff", "--cached", "--name-only"
+        ]);
+
+        if (changes) {
+
+            console.log("웹사이트 변경 사항 감지");
+
+            git([
+                "commit",
+                "-m",
+                "Update website"
+            ]);
+
+            console.log("자동 Commit 완료");
+
+        }
+
+        const ahead = Number(
+            git(["rev-list", "--count", "origin/main..HEAD"])
+        );
+
+        if (ahead > 0) {
+
+            git(["push", "origin", "main"]);
+
+            console.log("GitHub 자동 Push 완료");
+            console.log("Cloudflare 자동 배포 시작");
+
+        }
+
+    } catch (error) {
+
+        deploymentStopped = true;
+
+        console.error(
+            "자동 배포 중단:",
+            error.stderr?.toString().trim() || error.message
+        );
+
+        console.log(
+            "문제를 해결한 후 감시 프로그램을 다시 실행하세요."
+        );
+
+    } finally {
+
+        isDeploying = false;
+
+    }
+
+}
+
+// 파일 변경 처리
+function handleChange() {
+
+    clearTimeout(timer);
+
+    // 마지막 파일 변경 후 5초 대기
+    timer = setTimeout(() => {
+
+        try {
+
+            generateBulletin();
+            deployWebsite();
+
+        } catch (error) {
+
+            console.error(error.message);
+
+        }
+
+    }, 5000);
+
+}
+
+// 최초 주보 정보 생성
 generateBulletin();
 
 // 로컬 자동 감시 모드
-if (process.argv.includes("--watch")) {
+if (watchMode) {
 
     console.log("주보 자동 감시 시작");
-    console.log("images 폴더의 변경 사항을 감시합니다.");
+    console.log("웹사이트 자동 배포 활성화");
+    console.log("파일 변경 사항을 감시합니다.");
 
-    let timer;
-
+    // 이미지 추가, 수정 및 삭제 감시
     fs.watch(imagesDir, () => {
+        handleChange();
+    });
 
-        clearTimeout(timer);
+    // HTML, CSS, JS 변경 감시
+    fs.watch(rootDir, (eventType, filename) => {
 
-        timer = setTimeout(() => {
-            try {
-                generateBulletin();
-            } catch (error) {
-                console.error(error.message);
-            }
-        }, 500);
+        if (!filename) return;
+
+        const watchedFiles = [
+            "index.html",
+            "style.css",
+            "script.js"
+        ];
+
+        if (watchedFiles.includes(filename.toString())) {
+            handleChange();
+        }
 
     });
 
