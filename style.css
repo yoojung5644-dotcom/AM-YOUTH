@@ -488,10 +488,10 @@ main {
 /* 확대된 이미지 */
 #modalImage {
     display: block;
-    width: 100%;
+    width: auto;
     height: auto;
     max-width: 100%;
-    max-height: none;
+    max-height: 100%;
     object-fit: contain;
     transform-origin: center center;
     touch-action: none;
