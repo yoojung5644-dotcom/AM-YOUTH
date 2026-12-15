@@ -1,5 +1,11 @@
 // 최신 주보 날짜 및 이미지 자동 불러오기
 async function loadBulletin() {
+
+    const bulletinArea = document.querySelector(".bulletin");
+    const bulletinDate = document.getElementById("bulletinDate");
+    const bulletinFront = document.getElementById("bulletinFront");
+    const bulletinBack = document.getElementById("bulletinBack");
+
     try {
         const response = await fetch("bulletin.json", {
             cache: "no-store"
@@ -19,23 +25,28 @@ async function loadBulletin() {
             throw new Error("주보 정보가 올바르지 않습니다.");
         }
 
-        const bulletinDate = document.getElementById("bulletinDate");
-        const bulletinFront = document.getElementById("bulletinFront");
-        const bulletinBack = document.getElementById("bulletinBack");
-
-        bulletinDate.textContent = bulletin.date;
         bulletinFront.src = bulletin.images[0];
         bulletinBack.src = bulletin.images[1];
+
+        // 최신 주보 이미지 로딩 완료 대기
+        await Promise.all([
+            bulletinFront.decode(),
+            bulletinBack.decode()
+        ]);
+
+        // 날짜와 최신 주보 이미지 동시에 표시
+        bulletinDate.textContent = bulletin.date;
+        bulletinArea.hidden = false;
 
         // 행사 및 생일 정보 확인을 위해 주보 날짜 반환
         return bulletin.date;
 
     } catch (error) {
         console.error("주보 자동 업데이트 실패:", error);
+        bulletinDate.textContent = "불러오기 실패";
         return null;
     }
 }
-
 
 // 청년회 행사 자동 불러오기
 async function loadEvents(bulletinDate) {
