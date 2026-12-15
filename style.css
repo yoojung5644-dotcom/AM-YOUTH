@@ -1166,12 +1166,12 @@ body.modal-open {
     display: grid;
     flex: 1;
     grid-template-columns: auto auto;
-    align-content: baseline;
+    align-content: center;
     justify-content: center;
     align-items: baseline;
     row-gap: 6px;
     column-gap: 10px;
-    padding-top: 16px;
+    padding-top: 8px;
     padding-bottom: 12px;
 }
 
