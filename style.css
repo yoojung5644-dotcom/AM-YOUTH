@@ -444,7 +444,7 @@ main {
 }
 
 
-/* 이번 주 생일 제목 */
+/* 생일 축하 제목 */
 .birthday-title {
     margin-top: 0px;
     margin-bottom: 24px;
@@ -457,11 +457,17 @@ main {
 }
 
 
-/* 생일자 목록 및 간격 */
+/* 생일자 목록 배경 및 간격 */
 #birthdayList {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    background-color: #EAE7DF;
+    border-radius: 12px;
 }
 
 
@@ -481,12 +487,21 @@ main {
     margin-left: 0px;
     margin-right: 0px;
     color: var(--navy);
-    font-size: 21px;
-    font-weight: 700;
+    font-size: 19px;
+    font-weight: 600;
     letter-spacing: -0.5px;
     line-height: 1.5;
     min-width: 0;
     overflow-wrap: anywhere;
+}
+
+
+/* 생일자 이름 앞 케이크 이모티콘 */
+.birthday-name::before {
+    content: "🎂";
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 19px;
 }
 
 
