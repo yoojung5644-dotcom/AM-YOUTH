@@ -1331,3 +1331,8 @@ body.modal-open {
     text-align: left;
     white-space: nowrap;
 }
+
+/* 미디어팀 직책 시작 위치 보정 */
+.media-card .team-members {
+    transform: translateX(0.3em);
+}
