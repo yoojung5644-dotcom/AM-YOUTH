@@ -27,6 +27,7 @@ const birthdaysOutputPath = path.join(
 // 자동 배포 대상 파일 설정
 const deployFiles = [
     "index.html",
+    "mokjang.html",
     "style.css",
     "script.js",
     "generate-bulletin.js",
@@ -973,6 +974,7 @@ async function start() {
 
         const watchedFiles = [
             "index.html",
+            "mokjang.html",
             "style.css",
             "script.js",
             "birthdays.xlsx"
