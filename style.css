@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -22,6 +21,7 @@ button {
     font-family: inherit;
 }
 
+
 /* 상단 예배 안내 영역 */
 .brand-header {
     background-color: var(--navy);
@@ -36,6 +36,7 @@ button {
     gap: 0px;
 }
 
+
 /* 청년 토요예배 */
 .brand-header h1 {
     margin-top: 0px;
@@ -49,6 +50,7 @@ button {
     line-height: 1.5;
 }
 
+
 /* 전체 본문 영역 */
 main {
     max-width: 800px;
@@ -56,6 +58,7 @@ main {
     padding-left: 24px;
     padding-right: 24px;
 }
+
 
 /* 환영 영역 */
 .welcome-section {
@@ -65,6 +68,7 @@ main {
     padding-right: 0px;
     text-align: center;
 }
+
 
 /* WELCOME TO AM YOUTH */
 .welcome-title {
@@ -79,6 +83,7 @@ main {
     line-height: 1.5;
 }
 
+
 /* 환영 안내 문구 */
 .welcome-description {
     margin-top: 0px;
@@ -92,6 +97,7 @@ main {
     line-height: 1.6;
 }
 
+
 /* 주보 영역 및 구분선 */
 .bulletin-section {
     padding-top: 24px;
@@ -99,10 +105,12 @@ main {
     border-top: 2px solid var(--navy);
 }
 
+
 /* 주보 제목 및 안내 영역 */
 .section-heading {
     margin-bottom: 22px;
 }
+
 
 /* 주보 제목 및 날짜 배치 */
 .bulletin-heading {
@@ -111,6 +119,7 @@ main {
     align-items: center;
 }
 
+
 /* 이번 주 주보 */
 .section-heading h2 {
     margin: 0 0 10px;
@@ -118,6 +127,7 @@ main {
     font-weight: 800;
     letter-spacing: -1px;
 }
+
 
 /* 주보 날짜 */
 .bulletin-date {
@@ -133,6 +143,7 @@ main {
     white-space: nowrap;
 }
 
+
 /* 주보 확대 안내 문구 */
 .section-heading p {
     margin: 0;
@@ -141,12 +152,14 @@ main {
     color: var(--sub-text);
 }
 
+
 /* 주보 이미지 간격 */
 .bulletin {
     display: flex;
     flex-direction: column;
     gap: 30px;
 }
+
 
 /* 이미지 확대 버튼 */
 .image-button {
@@ -158,6 +171,7 @@ main {
     cursor: zoom-in;
 }
 
+
 /* 주보 이미지 */
 .bulletin img {
     display: block;
@@ -167,6 +181,7 @@ main {
     box-shadow: 0 4px 16px rgba(48, 73, 103, 0.08);
 }
 
+
 /* 청년회 행사 안내 영역 및 구분선 */
 .event-section {
     padding-top: 40px;
@@ -175,6 +190,13 @@ main {
     padding-right: 0px;
     border-top: 2px solid var(--navy);
 }
+
+
+/* 등록된 행사가 없으면 행사 영역 전체 숨김 */
+.event-section[hidden] {
+    display: none;
+}
+
 
 /* 청년회 행사 안내 제목 */
 .event-title {
@@ -188,11 +210,21 @@ main {
     line-height: 1;
 }
 
+
+/* 여러 행사 사이 간격 */
+#eventList {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+
 /* 개별 행사 안내 영역 */
 .event-item {
     min-width: 0;
     text-align: center;
 }
+
 
 /* 행사 포스터 배치 및 간격 */
 .event-grid {
@@ -203,6 +235,21 @@ main {
     row-gap: 16px;
 }
 
+
+/* 포스터가 한 장인 경우 가운데 배치 */
+.event-grid.single-image {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+}
+
+
+/* 포스터 한 장의 최대 너비 */
+.event-grid.single-image .image-button {
+    width: 100%;
+    max-width: 400px;
+}
+
+
 /* 행사 포스터 이미지 */
 .event-item img {
     display: block;
@@ -211,6 +258,7 @@ main {
     border-radius: 10px;
     box-shadow: 0 4px 16px rgba(48, 73, 103, 0.08);
 }
+
 
 /* 행사 명칭 */
 .event-name {
@@ -225,6 +273,7 @@ main {
     line-height: 1.5;
 }
 
+
 /* 행사 날짜 */
 .event-date {
     margin-top: 0px;
@@ -238,6 +287,7 @@ main {
     line-height: 1.5;
 }
 
+
 /* 예배 안내 영역 및 구분선 */
 .worship-time-section {
     padding-top: 40px;
@@ -246,6 +296,7 @@ main {
     padding-right: 0px;
     border-top: 2px solid var(--navy);
 }
+
 
 /* 예배 안내 제목 */
 .worship-time-title {
@@ -259,6 +310,7 @@ main {
     line-height: 1;
 }
 
+
 /* 개별 예배 안내 영역 */
 .worship-time-item {
     padding-top: 0px;
@@ -267,10 +319,12 @@ main {
     padding-right: 0px;
 }
 
+
 /* 청년예배와 목장예배 사이 간격 */
 .worship-time-item + .worship-time-item {
     margin-top: 20px;
 }
+
 
 /* 예배 명칭 및 시간 배치 */
 .worship-time-heading {
@@ -284,6 +338,7 @@ main {
     margin-right: 0px;
 }
 
+
 /* 예배 명칭 */
 .worship-time-name {
     margin-top: 0px;
@@ -296,6 +351,7 @@ main {
     letter-spacing: -0.5px;
     line-height: 1.5;
 }
+
 
 /* 예배 시간 */
 .worship-time-hour {
@@ -311,6 +367,7 @@ main {
     white-space: nowrap;
 }
 
+
 /* 예배 장소 */
 .worship-time-location {
     margin-top: 0px;
@@ -324,6 +381,7 @@ main {
     line-height: 1.6;
 }
 
+
 /* 표어 영역 및 구분선 */
 .motto-section {
     padding-top: 40px;
@@ -331,6 +389,7 @@ main {
     border-top: 2px solid var(--navy);
     text-align: left;
 }
+
 
 /* 표어 제목 */
 .motto-title {
@@ -341,11 +400,13 @@ main {
     line-height: 1;
 }
 
+
 /* 표어 세로 구분선 */
 .motto-content {
     border-left: 3px solid var(--navy);
     padding-left: 16px;
 }
+
 
 /* 청년회 표어 */
 .motto-text {
@@ -357,6 +418,7 @@ main {
     line-height: 1.6;
 }
 
+
 /* 표어 성경 말씀 */
 .motto-verse {
     margin: 0;
@@ -365,12 +427,14 @@ main {
     line-height: 1.6;
 }
 
+
 /* SNS 영역 및 구분선 */
 .social-section {
     padding-top: 40px;
     padding-bottom: 16px;
     border-top: 2px solid var(--navy);
 }
+
 
 /* CONNECT WITH US */
 .social-title {
@@ -382,6 +446,7 @@ main {
     text-align: center;
 }
 
+
 /* SNS 안내 문구 */
 .social-description {
     margin: 0 0 18px;
@@ -390,6 +455,7 @@ main {
     line-height: 1.2;
     text-align: center;
 }
+
 
 /* 인스타그램 및 유튜브 버튼 */
 .instagram-button,
@@ -409,10 +475,12 @@ main {
     transition: background-color 0.2s;
 }
 
+
 /* 인스타그램과 유튜브 버튼 사이 간격 */
 .youtube-button {
     margin-top: 12px;
 }
+
 
 /* SNS 버튼 마우스 오버 효과 */
 .instagram-button:hover,
@@ -420,11 +488,13 @@ main {
     background-color: #405D7D;
 }
 
+
 /* SNS 버튼 로고 크기 유지 */
 .instagram-button svg,
 .youtube-button svg {
     flex-shrink: 0;
 }
+
 
 /* 하단 푸터 영역 */
 .site-footer {
@@ -432,6 +502,7 @@ main {
     padding-bottom: 20px;
     text-align: center;
 }
+
 
 /* 청년회 로고 */
 .footer-logo {
@@ -445,6 +516,7 @@ main {
     vertical-align: top;
 }
 
+
 /* 저작권 문구 */
 .copyright {
     margin: 0;
@@ -453,6 +525,7 @@ main {
     font-weight: 400;
     line-height: 1.5;
 }
+
 
 /* 이미지 확대 화면 */
 #imageModal {
@@ -473,6 +546,7 @@ main {
     touch-action: none;
 }
 
+
 /* 이미지 확대 화면 중앙 배치 */
 #imageModal[open] {
     display: flex;
@@ -480,10 +554,12 @@ main {
     justify-content: center;
 }
 
+
 /* 이미지 확대 화면 배경 */
 #imageModal::backdrop {
     background-color: #111111;
 }
+
 
 /* 확대된 이미지 */
 #modalImage {
@@ -498,6 +574,7 @@ main {
     user-select: none;
     -webkit-user-drag: none;
 }
+
 
 /* 이미지 확대 화면 닫기 버튼 */
 #closeModal {
@@ -517,6 +594,7 @@ main {
     -webkit-tap-highlight-color: transparent;
 }
 
+
 /* X 모양 크기 및 중앙 배치 */
 #closeModal::before,
 #closeModal::after {
@@ -530,15 +608,18 @@ main {
     border-radius: 1px;
 }
 
+
 /* X 모양 오른쪽 대각선 */
 #closeModal::before {
     transform: translate(-50%, -50%) rotate(45deg);
 }
 
+
 /* X 모양 왼쪽 대각선 */
 #closeModal::after {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
+
 
 /* 이미지 좌우 이동 버튼 */
 .modal-arrow {
@@ -557,15 +638,18 @@ main {
     -webkit-tap-highlight-color: transparent;
 }
 
+
 /* 이전 사진 버튼 위치 */
 #prevImage {
     left: 12px;
 }
 
+
 /* 다음 사진 버튼 위치 */
 #nextImage {
     right: 12px;
 }
+
 
 /* 사진 이동 화살표 모양 */
 .modal-arrow::before {
@@ -579,15 +663,18 @@ main {
     border-right: 2px solid #FFFFFF;
 }
 
+
 /* 이전 사진 화살표 */
 #prevImage::before {
     transform: translate(-35%, -50%) rotate(-135deg);
 }
 
+
 /* 다음 사진 화살표 */
 #nextImage::before {
     transform: translate(-65%, -50%) rotate(45deg);
 }
+
 
 /* 현재 사진 번호 */
 #imageCounter {
@@ -605,11 +692,13 @@ main {
     pointer-events: none;
 }
 
+
 /* 사진 이동 버튼 및 번호 숨김 */
 .modal-arrow[hidden],
 #imageCounter[hidden] {
     display: none;
 }
+
 
 /* 이미지 확대 화면에서 배경 스크롤 방지 */
 body.modal-open {
