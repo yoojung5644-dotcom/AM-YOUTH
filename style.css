@@ -182,6 +182,83 @@ main {
 }
 
 
+/* 이번 주 생일 영역 및 구분선 */
+.birthday-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    padding-left: 0px;
+    padding-right: 0px;
+    border-top: 2px solid var(--navy);
+}
+
+
+/* 생일자가 없으면 생일 영역 전체 숨김 */
+.birthday-section[hidden] {
+    display: none;
+}
+
+
+/* 이번 주 생일 제목 */
+.birthday-title {
+    margin-top: 0px;
+    margin-bottom: 24px;
+    margin-left: 0px;
+    margin-right: 0px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+
+/* 생일자 목록 및 간격 */
+#birthdayList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+/* 개별 생일자 이름 및 날짜 배치 */
+.birthday-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* 생일자 이름 */
+.birthday-name {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.5;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* 생일 날짜 */
+.birthday-date {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--sub-text);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+
 /* 청년회 행사 안내 영역 및 구분선 */
 .event-section {
     padding-top: 40px;
