@@ -507,10 +507,10 @@ main {
 /* 청년회 로고 */
 .footer-logo {
     display: inline-block;
-    width: 140px;
+    width: 150px;
     height: auto;
     margin-top: 0px;
-    margin-bottom: 0px;
+    margin-bottom: -5px;
     margin-left: 0px;
     margin-right: 0px;
     vertical-align: top;
