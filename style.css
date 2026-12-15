@@ -1165,7 +1165,7 @@ body.modal-open {
 .mokjang-members {
     display: grid;
     flex: 1;
-    grid-template-columns: auto auto;
+    grid-template-columns: auto 4em;
     align-content: center;
     justify-content: center;
     align-items: center;
