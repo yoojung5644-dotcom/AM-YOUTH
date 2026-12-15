@@ -1163,26 +1163,21 @@ body.modal-open {
 
 /* 목자·총무 전체 영역 가운데 정렬 */
 .mokjang-members {
-    display: flex;
+    display: grid;
     flex: 1;
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: auto auto;
+    align-content: center;
     justify-content: center;
-    gap: 10px;
+    align-items: center;
+    row-gap: 10px;
+    column-gap: 8px;
     padding-top: 12px;
     padding-bottom: 12px;
-    padding-left: 0px;
-    padding-right: 0px;
 }
 
 /* 개별 직책 및 이름 배치 */
 .mokjang-member {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    white-space: nowrap;
+    display: contents;
 }
 
 /* 목자·총무 직책 */
