@@ -170,7 +170,7 @@ main {
 /* 청년회 행사 안내 영역 및 구분선 */
 .event-section {
     padding-top: 40px;
-    padding-bottom: 20px;
+    padding-bottom: 200px;
     padding-left: 0px;
     padding-right: 0px;
     border-top: 2px solid var(--navy);
