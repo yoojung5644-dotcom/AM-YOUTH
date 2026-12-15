@@ -936,3 +936,273 @@ main {
 body.modal-open {
     overflow: hidden;
 }
+
+
+/* ======================================== */
+/* 추가: 청년회 소개 상세 페이지 공통 디자인 */
+/* ======================================== */
+
+
+/* 상세 페이지 상단 영역 */
+.detail-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 48px;
+    padding-right: 48px;
+    background-color: var(--navy);
+}
+
+
+/* 상세 페이지 상단 제목 */
+.detail-header h1 {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* 상단 뒤로 가기 버튼 */
+.back-button {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: #FFFFFF;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* 주보로 돌아가기 버튼 */
+.return-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    padding-left: 20px;
+    padding-right: 20px;
+    background-color: var(--navy);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background-color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* 주보로 돌아가기 버튼 마우스 오버 효과 */
+@media (hover: hover) {
+    .return-button:hover {
+        background-color: #405D7D;
+    }
+}
+
+
+/* ======================================== */
+/* 추가: 목장 소개 페이지 */
+/* ======================================== */
+
+
+/* 목장 소개 전체 본문 영역 */
+.mokjang-main {
+    padding-top: 30px;
+    padding-bottom: 0px;
+}
+
+
+/* 2027 AM YOUTH */
+.mokjang-page-title {
+    margin-top: 0px;
+    margin-bottom: 30px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* 개별 초원 영역 */
+.chowon-section {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+
+/* 초원 영역 사이 간격 */
+.chowon-section + .chowon-section {
+    margin-top: 40px;
+}
+
+
+/* 초원명 및 초원장 배치 */
+.chowon-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--navy);
+}
+
+
+/* 초원명 */
+.chowon-title {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.5;
+}
+
+
+/* 초원장 이름 */
+.chowon-leader {
+    color: var(--sub-text);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+
+/* 목장 카드 2×2 배치 및 간격 */
+.mokjang-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 12px;
+}
+
+
+/* 새가족 목장 가로 전체 배치 */
+.mokjang-grid.single-mokjang {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+
+/* 개별 목장 카드 */
+.mokjang-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 164px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-left: 12px;
+    padding-right: 12px;
+    background-color: #EAE7DF;
+    border-radius: 12px;
+}
+
+
+/* 목장명 및 상단 영역 가운데 정렬 */
+.mokjang-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+/* 목장명과 목자·총무 사이 구분선 */
+.mokjang-divider {
+    width: 100%;
+    height: 1px;
+    flex-shrink: 0;
+    background-color: #CCCAC1;
+}
+
+
+/* 목자·총무 전체 영역 가운데 정렬 */
+.mokjang-members {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+
+/* 개별 직책 및 이름 배치 */
+.mokjang-member {
+    display: grid;
+    grid-template-columns: 30px 72px;
+    align-items: center;
+    justify-content: center;
+    column-gap: 12px;
+}
+
+
+/* 목자·총무 직책 */
+.member-role {
+    color: var(--sub-text);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* 목자·총무 이름 */
+.member-name {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+}
