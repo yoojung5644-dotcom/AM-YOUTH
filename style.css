@@ -540,6 +540,77 @@ main {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
 
+/* 이미지 좌우 이동 버튼 */
+.modal-arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    padding: 0px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    z-index: 10;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 이전 사진 버튼 위치 */
+#prevImage {
+    left: 12px;
+}
+
+/* 다음 사진 버튼 위치 */
+#nextImage {
+    right: 12px;
+}
+
+/* 사진 이동 화살표 모양 */
+.modal-arrow::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #FFFFFF;
+    border-right: 2px solid #FFFFFF;
+}
+
+/* 이전 사진 화살표 */
+#prevImage::before {
+    transform: translate(-35%, -50%) rotate(-135deg);
+}
+
+/* 다음 사진 화살표 */
+#nextImage::before {
+    transform: translate(-65%, -50%) rotate(45deg);
+}
+
+/* 현재 사진 번호 */
+#imageCounter {
+    position: fixed;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 14px;
+    background: rgba(0, 0, 0, 0.45);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 20px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* 사진 이동 버튼 및 번호 숨김 */
+.modal-arrow[hidden],
+#imageCounter[hidden] {
+    display: none;
+}
+
 /* 이미지 확대 화면에서 배경 스크롤 방지 */
 body.modal-open {
     overflow: hidden;
