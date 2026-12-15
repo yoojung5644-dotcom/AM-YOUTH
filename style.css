@@ -1198,6 +1198,6 @@ body.modal-open {
     font-weight: 500;
     letter-spacing: -0.5px;
     line-height: 1.5;
-    text-align: center;
+    text-align: left;
     white-space: nowrap;
 }
