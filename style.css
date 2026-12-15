@@ -98,6 +98,50 @@ main {
 }
 
 
+/* 새가족 안내 영역 */
+.newcomer-guide {
+    margin-top: 20px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    padding-left: 12px;
+    padding-right: 12px;
+    background-color: #EAE7DF;
+    border-radius: 12px;
+    text-align: center;
+}
+
+
+/* 새가족 안내 제목 */
+.newcomer-title {
+    margin-top: 0px;
+    margin-bottom: 8px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.5;
+}
+
+
+/* 새가족 안내 문구 */
+.newcomer-description {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    color: var(--sub-text);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1.6;
+}
+
+
 /* 주보 영역 및 구분선 */
 .bulletin-section {
     padding-top: 24px;
