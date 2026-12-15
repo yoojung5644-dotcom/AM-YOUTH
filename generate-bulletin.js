@@ -27,6 +27,7 @@ const birthdaysOutputPath = path.join(
 // 자동 배포 대상 파일 설정
 const deployFiles = [
     "index.html",
+    "newcomer.html",
     "mokjang.html",
     "team.html",
     "leaders.html",
