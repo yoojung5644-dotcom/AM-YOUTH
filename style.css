@@ -1021,9 +1021,14 @@ body.modal-open {
     }
 }
 
+/* 새가족 안내 페이지 */
+.newcomer-main {
+    padding-top: 30px;
+    padding-bottom: 0px;
+}
 
-/* ======================================== */
-/* 추가: 목장 소개 페이지 */
+
+/* 목장 소개 페이지 */
 /* ======================================== */
 
 
@@ -1435,10 +1440,4 @@ body.modal-open {
     letter-spacing: -0.5px;
     line-height: 1.5;
     text-align: center;
-}
-
-/* 새가족 안내 페이지 */
-.newcomer-main {
-    padding-top: 30px;
-    padding-bottom: 0px;
 }
