@@ -27,9 +27,110 @@ async function loadBulletin() {
         bulletinFront.src = bulletin.images[0];
         bulletinBack.src = bulletin.images[1];
 
+        // 생일 정보 확인을 위해 주보 날짜 반환
+        return bulletin.date;
+
     } catch (error) {
         console.error("주보 자동 업데이트 실패:", error);
+        return null;
     }
+}
+
+
+// 이번 주 생일 자동 불러오기
+async function loadBirthdays(bulletinDate) {
+
+    const birthdaySection = document.getElementById("birthdaySection");
+    const birthdayList = document.getElementById("birthdayList");
+
+    birthdaySection.hidden = true;
+    birthdayList.replaceChildren();
+
+    // 주보 정보를 불러오지 못한 경우 생일 영역 숨김
+    if (!bulletinDate) return;
+
+    try {
+
+        const response = await fetch("birthdays.json", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("생일 정보를 불러올 수 없습니다.");
+        }
+
+        const birthdayData = await response.json();
+
+        if (
+            !birthdayData ||
+            !Array.isArray(birthdayData.birthdays)
+        ) {
+            throw new Error("생일 정보가 올바르지 않습니다.");
+        }
+
+        // 주보 날짜와 생일 정보의 기준 날짜가 다르면 숨김
+        if (birthdayData.bulletinDate !== bulletinDate) {
+            return;
+        }
+
+        // 2027년 1월 2일 주보부터 생일 안내 시작
+        if (bulletinDate < "2027.01.02.") {
+            return;
+        }
+
+        // 생일자 날짜순 정렬
+        const birthdays = birthdayData.birthdays
+            .filter(birthday =>
+                birthday &&
+                typeof birthday.name === "string" &&
+                birthday.name.trim() &&
+                typeof birthday.date === "string" &&
+                typeof birthday.displayDate === "string"
+            )
+            .sort((a, b) =>
+                a.date.localeCompare(b.date)
+            );
+
+        // 해당 주 생일자가 없으면 생일 영역 숨김
+        if (birthdays.length === 0) {
+            return;
+        }
+
+        birthdays.forEach(birthday => {
+
+            // 개별 생일자 영역 생성
+            const birthdayItem = document.createElement("div");
+            birthdayItem.className = "birthday-item";
+
+            // 생일자 이름 생성
+            const birthdayName = document.createElement("h3");
+            birthdayName.className = "birthday-name";
+            birthdayName.textContent = birthday.name;
+
+            // 생일 날짜 생성
+            const birthdayDate = document.createElement("span");
+            birthdayDate.className = "birthday-date";
+            birthdayDate.textContent = birthday.displayDate;
+
+            // 생일자 영역에 추가
+            birthdayItem.appendChild(birthdayName);
+            birthdayItem.appendChild(birthdayDate);
+
+            birthdayList.appendChild(birthdayItem);
+
+        });
+
+        // 해당 주 생일자 표시
+        birthdaySection.hidden = false;
+
+    } catch (error) {
+
+        birthdaySection.hidden = true;
+
+        console.error("생일 자동 업데이트 실패:", error);
+
+    }
+
 }
 
 
@@ -156,8 +257,12 @@ async function loadEvents() {
 }
 
 
-// 홈페이지 접속 시 최신 주보 및 행사 불러오기
-loadBulletin();
+// 홈페이지 접속 시 최신 주보 및 생일 불러오기
+loadBulletin().then(bulletinDate => {
+    loadBirthdays(bulletinDate);
+});
+
+// 홈페이지 접속 시 행사 불러오기
 loadEvents();
 
 
