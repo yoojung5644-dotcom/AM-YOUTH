@@ -636,6 +636,10 @@ main {
     -webkit-tap-highlight-color: transparent;
 }
 
+/* 새가족 안내 버튼 전체 너비 */
+.about-full-button {
+    grid-column: 1 / -1;
+}
 
 /* 청년회 소개 메뉴 아이콘 */
 .about-icon {
