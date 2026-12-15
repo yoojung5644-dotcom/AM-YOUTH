@@ -198,7 +198,7 @@ main {
 
 /* 청년예배와 목장예배 사이 간격 */
 .worship-time-item + .worship-time-item {
-    margin-top: 20px;
+    margin-top: 16px;
 }
 
 /* 예배 명칭 및 시간 배치 */
