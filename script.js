@@ -67,31 +67,32 @@ async function loadEvents(bulletinDate) {
 
         // 주보 날짜 형식 확인
         if (!/^\d{4}\.\d{2}\.\d{2}\.$/.test(bulletinDate)) {
-            throw new Error("주보 날짜 형식이 올바르지 않습니다.");
+            return;
         }
 
-        // 주보 날짜를 행사 날짜와 동일한 형식으로 변환
-        // 2027.01.02. → 2027-01-02
+        // 주보 날짜를 행사 비교용 날짜로 변환
         const referenceDate = bulletinDate
             .replace(/\.$/, "")
             .replace(/\./g, "-");
 
-        // 주보 날짜 기준 지난 행사 제외 및 날짜순 정렬
+        // 행사 종료일 기준으로 지난 행사 제외
+        // 하루짜리 행사와 기간형 행사 모두 지원
         const activeEvents = events
             .filter(event =>
-                event.date >= referenceDate &&
+                event &&
+                typeof event.date === "string" &&
+                (event.endDate || event.date) >= referenceDate &&
                 Array.isArray(event.images) &&
                 event.images.length > 0
             )
             .sort((a, b) =>
-                (a.date + " " + a.time).localeCompare(
-                    b.date + " " + b.time
+                (a.date + " " + (a.time || "")).localeCompare(
+                    b.date + " " + (b.time || "")
                 )
             );
 
         // 등록된 행사가 없으면 행사 영역 숨김
         if (activeEvents.length === 0) {
-            eventSection.hidden = true;
             return;
         }
 
@@ -138,7 +139,7 @@ async function loadEvents(bulletinDate) {
             eventName.className = "event-name";
             eventName.textContent = event.name;
 
-            // 행사 날짜 및 시간 생성
+            // 행사 날짜 및 기간 생성
             const eventDate = document.createElement("p");
 
             eventDate.className = "event-date";
@@ -267,10 +268,7 @@ async function loadBirthdays(bulletinDate) {
 // 홈페이지 접속 시 최신 주보, 행사 및 생일 불러오기
 loadBulletin().then(bulletinDate => {
 
-    // 주보 날짜 기준 행사 불러오기
     loadEvents(bulletinDate);
-
-    // 주보 날짜 기준 생일 불러오기
     loadBirthdays(bulletinDate);
 
 });

@@ -23,13 +23,17 @@ const birthdaysOutputPath = path.join(
     testMode ? "birthdays.test.json" : "birthdays.json"
 );
 
+
+// 자동 배포 대상 파일 설정
 const deployFiles = [
     "index.html",
     "style.css",
     "script.js",
+    "generate-bulletin.js",
     "images",
     "birthdays.json"
 ];
+
 
 let timer;
 let isDeploying = false;
@@ -205,7 +209,7 @@ function generateBulletin() {
 }
 
 
-// 행사 정보 생성 (하루짜리 및 기간형 행사 지원)
+// 행사 정보 생성 (시간 지정, 날짜만 지정, 기간형 행사 지원)
 function generateEvents() {
 
     // 행사 폴더가 없으면 자동 생성
@@ -217,7 +221,7 @@ function generateEvents() {
     const eventGroups = {};
 
     const weekdays = [
-        "일", "월", "화", "수", "목", "금", "토"
+        "주일", "월", "화", "수", "목", "금", "토"
     ];
 
     // 행사 날짜 확인 및 변환
@@ -251,12 +255,15 @@ function generateEvents() {
 
     files.forEach(file => {
 
-        // 하루짜리 행사 파일명
+        // 하루짜리 행사 파일명 (시간 입력 선택사항)
+        // 예: 청년주일 270221 1430 1.png
+        // 예: 청년주일 270221 1.png
         const singleMatch = file.match(
-            /^(.+?) (\d{6}) (\d{4}) ([12])\.(jpg|jpeg|png|webp)$/i
+            /^(.+?) (\d{6})(?: (\d{4}))? ([12])\.(jpg|jpeg|png|webp)$/i
         );
 
         // 기간형 행사 파일명
+        // 예: 겨울수련회 270226-270228 1.png
         const periodMatch = file.match(
             /^(.+?) (\d{6})-(\d{6}) ([12])\.(jpg|jpeg|png|webp)$/i
         );
@@ -279,23 +286,30 @@ function generateEvents() {
 
             const rawTime = singleMatch[3];
 
-            const hour = Number(rawTime.slice(0, 2));
-            const minute = Number(rawTime.slice(2, 4));
+            // 시간이 입력된 경우에만 시간 확인 및 변환
+            if (rawTime) {
 
-            // 잘못된 시간 제외
-            if (hour > 23 || minute > 59) {
-                return;
+                const hour = Number(rawTime.slice(0, 2));
+                const minute = Number(rawTime.slice(2, 4));
+
+                // 잘못된 시간 제외
+                if (hour > 23 || minute > 59) {
+                    return;
+                }
+
+                time =
+                    rawTime.slice(0, 2) + ":" +
+                    rawTime.slice(2, 4);
+
             }
-
-            time =
-                rawTime.slice(0, 2) + ":" +
-                rawTime.slice(2, 4);
 
             startDate = date.date;
             endDate = date.date;
 
-            displayDate =
-                `${date.displayDate} ${time}`;
+            // 시간 입력 여부에 따라 표시 형식 결정
+            displayDate = time
+                ? `${date.displayDate} ${time}`
+                : date.displayDate;
 
             page = singleMatch[4];
 
