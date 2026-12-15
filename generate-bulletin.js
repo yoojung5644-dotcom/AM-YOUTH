@@ -5,7 +5,10 @@ const { execFileSync } = require("child_process");
 
 const rootDir = __dirname;
 const imagesDir = path.join(rootDir, "images");
+const eventsDir = path.join(imagesDir, "events");
+
 const outputPath = path.join(rootDir, "bulletin.json");
+const eventsOutputPath = path.join(rootDir, "events.json");
 
 const watchMode = process.argv.includes("--watch");
 
@@ -85,6 +88,135 @@ function generateBulletin() {
         console.log("주보 정보 업데이트 완료");
 
     }
+}
+
+// 행사 정보 생성
+function generateEvents() {
+
+    // 행사 폴더가 없으면 자동 생성
+    if (!fs.existsSync(eventsDir)) {
+        fs.mkdirSync(eventsDir, { recursive: true });
+    }
+
+    const files = fs.readdirSync(eventsDir);
+    const eventGroups = {};
+
+    const weekdays = [
+        "일", "월", "화", "수", "목", "금", "토"
+    ];
+
+    files.forEach(file => {
+
+        const match = file.match(
+            /^(.+?) (\d{6}) (\d{4}) ([12])\.(jpg|jpeg|png|webp)$/i
+        );
+
+        if (!match) return;
+
+        const name = match[1];
+        const date = match[2];
+        const time = match[3];
+        const page = match[4];
+
+        const year = 2000 + Number(date.slice(0, 2));
+        const month = Number(date.slice(2, 4));
+        const day = Number(date.slice(4, 6));
+
+        const hour = Number(time.slice(0, 2));
+        const minute = Number(time.slice(2, 4));
+
+        const eventDate = new Date(
+            Date.UTC(year, month - 1, day)
+        );
+
+        // 잘못된 날짜 및 시간 제외
+        if (
+            eventDate.getUTCFullYear() !== year ||
+            eventDate.getUTCMonth() !== month - 1 ||
+            eventDate.getUTCDate() !== day ||
+            hour > 23 ||
+            minute > 59
+        ) {
+            return;
+        }
+
+        const weekday = weekdays[eventDate.getUTCDay()];
+
+        const formattedTime =
+            time.slice(0, 2) + ":" + time.slice(2, 4);
+
+        const key = JSON.stringify([name, date, time]);
+
+        if (!eventGroups[key]) {
+
+            eventGroups[key] = {
+
+                name: name,
+
+                date: `${year}-${date.slice(2, 4)}-${date.slice(4, 6)}`,
+
+                time: formattedTime,
+
+                displayDate:
+                    `${month}월 ${day}일 (${weekday}) ${formattedTime}`,
+
+                pages: {}
+
+            };
+
+        }
+
+        eventGroups[key].pages[page] =
+            "images/events/" + file;
+
+    });
+
+    // 행사별 이미지 정리 및 날짜순 정렬
+    const events = Object.values(eventGroups)
+        .map(event => ({
+
+            name: event.name,
+
+            date: event.date,
+
+            time: event.time,
+
+            displayDate: event.displayDate,
+
+            images: [
+                event.pages["1"],
+                event.pages["2"]
+            ].filter(Boolean)
+
+        }))
+        .sort((a, b) => {
+
+            const dateA = a.date + " " + a.time;
+            const dateB = b.date + " " + b.time;
+
+            return dateA.localeCompare(dateB);
+
+        });
+
+    const content = JSON.stringify(events, null, 4);
+
+    // 행사 정보가 변경된 경우에만 갱신
+    if (
+        !fs.existsSync(eventsOutputPath) ||
+        fs.readFileSync(eventsOutputPath, "utf8") !== content
+    ) {
+
+        fs.writeFileSync(
+            eventsOutputPath,
+            content,
+            "utf8"
+        );
+
+        console.log("행사 정보 업데이트 완료");
+        console.log("등록된 행사:", events.length + "개");
+
+    }
+
 }
 
 // Git 명령 실행
@@ -199,6 +331,7 @@ function handleChange() {
         try {
 
             generateBulletin();
+            generateEvents();
             deployWebsite();
 
         } catch (error) {
@@ -211,18 +344,25 @@ function handleChange() {
 
 }
 
-// 최초 주보 정보 생성
+// 최초 주보 및 행사 정보 생성
 generateBulletin();
+generateEvents();
 
 // 로컬 자동 감시 모드
 if (watchMode) {
 
     console.log("주보 자동 감시 시작");
+    console.log("행사 자동 감시 시작");
     console.log("웹사이트 자동 배포 활성화");
     console.log("파일 변경 사항을 감시합니다.");
 
-    // 이미지 추가, 수정 및 삭제 감시
+    // 주보 이미지 추가, 수정 및 삭제 감시
     fs.watch(imagesDir, () => {
+        handleChange();
+    });
+
+    // 행사 이미지 추가, 수정 및 삭제 감시
+    fs.watch(eventsDir, () => {
         handleChange();
     });
 
