@@ -205,7 +205,7 @@ function generateBulletin() {
 }
 
 
-// 행사 정보 생성
+// 행사 정보 생성 (하루짜리 및 기간형 행사 지원)
 function generateEvents() {
 
     // 행사 폴더가 없으면 자동 생성
@@ -220,47 +220,125 @@ function generateEvents() {
         "일", "월", "화", "수", "목", "금", "토"
     ];
 
-    files.forEach(file => {
-
-        const match = file.match(
-            /^(.+?) (\d{6}) (\d{4}) ([12])\.(jpg|jpeg|png|webp)$/i
-        );
-
-        if (!match) return;
-
-        const name = match[1];
-        const date = match[2];
-        const time = match[3];
-        const page = match[4];
+    // 행사 날짜 확인 및 변환
+    function parseEventDate(date) {
 
         const year = 2000 + Number(date.slice(0, 2));
         const month = Number(date.slice(2, 4));
         const day = Number(date.slice(4, 6));
 
-        const hour = Number(time.slice(0, 2));
-        const minute = Number(time.slice(2, 4));
-
         const eventDate = new Date(
             Date.UTC(year, month - 1, day)
         );
 
-        // 잘못된 날짜 및 시간 제외
+        // 잘못된 날짜 제외
         if (
             eventDate.getUTCFullYear() !== year ||
             eventDate.getUTCMonth() !== month - 1 ||
-            eventDate.getUTCDate() !== day ||
-            hour > 23 ||
-            minute > 59
+            eventDate.getUTCDate() !== day
         ) {
-            return;
+            return null;
         }
 
         const weekday = weekdays[eventDate.getUTCDay()];
 
-        const formattedTime =
-            time.slice(0, 2) + ":" + time.slice(2, 4);
+        return {
+            date: formatDate(eventDate),
+            displayDate: `${month}월 ${day}일 (${weekday})`
+        };
 
-        const key = JSON.stringify([name, date, time]);
+    }
+
+    files.forEach(file => {
+
+        // 하루짜리 행사 파일명
+        const singleMatch = file.match(
+            /^(.+?) (\d{6}) (\d{4}) ([12])\.(jpg|jpeg|png|webp)$/i
+        );
+
+        // 기간형 행사 파일명
+        const periodMatch = file.match(
+            /^(.+?) (\d{6})-(\d{6}) ([12])\.(jpg|jpeg|png|webp)$/i
+        );
+
+        let name;
+        let startDate;
+        let endDate;
+        let time = "";
+        let displayDate;
+        let page;
+
+        // 하루짜리 행사
+        if (singleMatch) {
+
+            name = singleMatch[1];
+
+            const date = parseEventDate(singleMatch[2]);
+
+            if (!date) return;
+
+            const rawTime = singleMatch[3];
+
+            const hour = Number(rawTime.slice(0, 2));
+            const minute = Number(rawTime.slice(2, 4));
+
+            // 잘못된 시간 제외
+            if (hour > 23 || minute > 59) {
+                return;
+            }
+
+            time =
+                rawTime.slice(0, 2) + ":" +
+                rawTime.slice(2, 4);
+
+            startDate = date.date;
+            endDate = date.date;
+
+            displayDate =
+                `${date.displayDate} ${time}`;
+
+            page = singleMatch[4];
+
+        }
+
+        // 기간형 행사
+        else if (periodMatch) {
+
+            name = periodMatch[1];
+
+            const start = parseEventDate(periodMatch[2]);
+            const end = parseEventDate(periodMatch[3]);
+
+            // 잘못된 날짜 제외
+            if (!start || !end) return;
+
+            // 종료일이 시작일보다 빠르면 제외
+            if (end.date < start.date) return;
+
+            startDate = start.date;
+            endDate = end.date;
+
+            displayDate =
+                `${start.displayDate} ~ ${end.displayDate}`;
+
+            page = periodMatch[4];
+
+        }
+
+        // 파일명 규칙에 맞지 않는 이미지 제외
+        else {
+
+            return;
+
+        }
+
+        // 동일한 행사 이미지 그룹화
+        const key = JSON.stringify([
+            name,
+            startDate,
+            endDate,
+            time
+        ]);
 
         if (!eventGroups[key]) {
 
@@ -268,12 +346,13 @@ function generateEvents() {
 
                 name: name,
 
-                date: `${year}-${date.slice(2, 4)}-${date.slice(4, 6)}`,
+                date: startDate,
 
-                time: formattedTime,
+                endDate: endDate,
 
-                displayDate:
-                    `${month}월 ${day}일 (${weekday}) ${formattedTime}`,
+                time: time,
+
+                displayDate: displayDate,
 
                 pages: {}
 
@@ -286,13 +365,15 @@ function generateEvents() {
 
     });
 
-    // 행사별 이미지 정리 및 날짜순 정렬
+    // 행사별 이미지 정리 및 시작 날짜순 정렬
     const events = Object.values(eventGroups)
         .map(event => ({
 
             name: event.name,
 
             date: event.date,
+
+            endDate: event.endDate,
 
             time: event.time,
 
