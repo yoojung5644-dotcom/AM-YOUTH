@@ -4,9 +4,17 @@ const modal = document.getElementById("imageModal");
 const modalImage = document.getElementById("modalImage");
 const closeModal = document.getElementById("closeModal");
 
+const prevImage = document.getElementById("prevImage");
+const nextImage = document.getElementById("nextImage");
+const imageCounter = document.getElementById("imageCounter");
+
 const MIN_SCALE = 1;
 const MAX_SCALE = 5;
 const DOUBLE_TAP_SCALE = 2;
+const SWIPE_DISTANCE = 50;
+
+let currentImages = [];
+let currentIndex = 0;
 
 let scale = 1;
 let translateX = 0;
@@ -19,6 +27,7 @@ let initialY = 0;
 
 let hasMoved = false;
 let wasPinching = false;
+let gestureStartScale = 1;
 
 let lastTap = 0;
 let lastTapX = 0;
@@ -42,8 +51,11 @@ function resetZoom() {
     scale = 1;
     translateX = 0;
     translateY = 0;
+
     hasMoved = false;
     wasPinching = false;
+    gestureStartScale = 1;
+
     lastTap = 0;
     lastTapX = 0;
     lastTapY = 0;
@@ -57,8 +69,11 @@ function limitPosition() {
     const rect = modalImage.getBoundingClientRect();
     const modalRect = modal.getBoundingClientRect();
 
-    const centerX = rect.left + rect.width / 2 - translateX;
-    const centerY = rect.top + rect.height / 2 - translateY;
+    const centerX =
+        rect.left + rect.width / 2 - translateX;
+
+    const centerY =
+        rect.top + rect.height / 2 - translateY;
 
     const halfWidth = rect.width / 2;
     const halfHeight = rect.height / 2;
@@ -96,24 +111,95 @@ function limitPosition() {
 
 // 이미지 위치 보정 및 적용
 function applyTransform() {
+    if (scale === MIN_SCALE) {
+        translateX = 0;
+        translateY = 0;
+        updateTransform();
+        return;
+    }
+
     updateTransform();
     limitPosition();
     updateTransform();
 }
 
-// 주보 이미지 확대 화면 열기
+// 사진 이동 버튼 및 번호 갱신
+function updateNavigation() {
+    const multipleImages = currentImages.length > 1;
+
+    prevImage.hidden =
+        !multipleImages || currentIndex === 0;
+
+    nextImage.hidden =
+        !multipleImages ||
+        currentIndex === currentImages.length - 1;
+
+    imageCounter.hidden = !multipleImages;
+
+    imageCounter.textContent =
+        `${currentIndex + 1} / ${currentImages.length}`;
+}
+
+// 현재 사진 표시
+function showImage(index) {
+    if (index < 0 || index >= currentImages.length) {
+        return;
+    }
+
+    currentIndex = index;
+
+    const image = currentImages[currentIndex];
+
+    resetZoom();
+
+    modalImage.src = image.currentSrc || image.src;
+    modalImage.alt = image.alt;
+
+    updateNavigation();
+}
+
+// 이전 사진으로 이동
+function showPreviousImage() {
+    showImage(currentIndex - 1);
+}
+
+// 다음 사진으로 이동
+function showNextImage() {
+    showImage(currentIndex + 1);
+}
+
+// 이미지 확대 화면 열기
 imageButtons.forEach(button => {
     button.addEventListener("click", () => {
         const image = button.querySelector("img");
 
-        modalImage.src = image.src;
-        modalImage.alt = image.alt;
+        if (!image) return;
 
-        resetZoom();
+        // 주보 및 개별 행사별 사진 그룹 설정
+        const group = button.closest(
+            "[data-gallery], .bulletin, .event-item"
+        );
+
+        currentImages = group
+            ? Array.from(
+                group.querySelectorAll(".image-button img")
+            )
+            : [image];
+
+        currentIndex = currentImages.indexOf(image);
+
+        showImage(currentIndex);
+
         modal.showModal();
         document.body.classList.add("modal-open");
     });
 });
+
+// 이전 사진 버튼
+prevImage.addEventListener("click", showPreviousImage);
+
+// 다음 사진 버튼
+nextImage.addEventListener("click", showNextImage);
 
 // 더블 탭 위치 기준 확대 및 축소
 function toggleZoom(x, y) {
@@ -199,6 +285,8 @@ modalImage.addEventListener("pointerdown", event => {
         initialX = translateX;
         initialY = translateY;
 
+        gestureStartScale = scale;
+
         hasMoved = false;
         wasPinching = false;
     }
@@ -244,14 +332,6 @@ modalImage.addEventListener("pointermove", event => {
         translateY =
             center.y - baseCenterY - pinchImageY * scale;
 
-        if (
-            scale === MIN_SCALE &&
-            modalImage.offsetHeight <= modal.clientHeight
-        ) {
-            translateX = 0;
-            translateY = 0;
-        }
-
         applyTransform();
         return;
     }
@@ -266,10 +346,8 @@ modalImage.addEventListener("pointermove", event => {
 
     if (!hasMoved) return;
 
-    if (
-        scale === MIN_SCALE &&
-        modalImage.offsetHeight <= modal.clientHeight
-    ) return;
+    // 기본 배율에서는 사진 이동 대신 스와이프 대기
+    if (scale === MIN_SCALE) return;
 
     translateX = initialX + moveX;
     translateY = initialY + moveY;
@@ -295,6 +373,29 @@ modalImage.addEventListener("pointerup", event => {
 
         hasMoved = true;
         lastTap = 0;
+        return;
+    }
+
+    const moveX = event.clientX - startX;
+    const moveY = event.clientY - startY;
+
+    // 모바일 좌우 스와이프 감지
+    if (
+        event.pointerType === "touch" &&
+        !wasPinching &&
+        gestureStartScale === MIN_SCALE &&
+        scale === MIN_SCALE &&
+        Math.abs(moveX) >= SWIPE_DISTANCE &&
+        Math.abs(moveX) > Math.abs(moveY) * 1.5
+    ) {
+        lastTap = 0;
+
+        if (moveX < 0) {
+            showNextImage();
+        } else {
+            showPreviousImage();
+        }
+
         return;
     }
 
@@ -332,6 +433,7 @@ modalImage.addEventListener("pointercancel", event => {
 
     lastTap = 0;
     hasMoved = true;
+    wasPinching = true;
 
     if (pointers.size === 1) {
         const remaining = [...pointers.values()][0];
