@@ -1257,13 +1257,6 @@ body.modal-open {
     border-radius: 12px;
 }
 
-
-/* 절기팀 가로 전체 배치 */
-.team-full-card {
-    grid-column: 1 / -1;
-}
-
-
 /* 팀 이름 및 상단 영역 가운데 정렬 */
 .team-name {
     display: flex;
