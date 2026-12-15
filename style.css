@@ -431,7 +431,7 @@ main {
 /* SNS 영역 및 구분선 */
 .social-section {
     padding-top: 30px;
-    padding-bottom: 30px;
+    padding-bottom: 20px;
     border-top: 2px solid var(--navy);
 }
 
