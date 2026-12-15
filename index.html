@@ -196,9 +196,34 @@
 
     </footer>
 
+    <!-- 이미지 확대 화면 -->
     <dialog id="imageModal" aria-label="이미지 확대 화면">
-        <button id="closeModal" aria-label="닫기">×</button>
+
+        <!-- 닫기 버튼 -->
+        <button id="closeModal"
+                type="button"
+                aria-label="닫기">×</button>
+
+        <!-- 이전 사진 버튼 -->
+        <button id="prevImage"
+                class="modal-arrow"
+                type="button"
+                aria-label="이전 사진"
+                hidden></button>
+
+        <!-- 확대된 이미지 -->
         <img id="modalImage" alt="확대된 이미지">
+
+        <!-- 다음 사진 버튼 -->
+        <button id="nextImage"
+                class="modal-arrow"
+                type="button"
+                aria-label="다음 사진"
+                hidden></button>
+
+        <!-- 현재 사진 번호 -->
+        <div id="imageCounter" hidden></div>
+
     </dialog>
 
     <script src="script.js"></script>
