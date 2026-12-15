@@ -1189,7 +1189,7 @@ body.modal-open {
 /* 목자·총무 직책 */
 .member-role {
     color: var(--sub-text);
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 400;
     letter-spacing: -0.5px;
     line-height: 1.5;
