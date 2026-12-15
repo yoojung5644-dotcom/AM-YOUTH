@@ -1166,7 +1166,7 @@ body.modal-open {
     display: grid;
     flex: 1;
     grid-template-columns: auto auto;
-    align-content: center;
+    align-content: baseline;
     justify-content: center;
     align-items: center;
     row-gap: 10px;
@@ -1291,7 +1291,7 @@ body.modal-open {
     display: grid;
     flex: 1;
     grid-template-columns: auto auto;
-    align-content: center;
+    align-content: baseline;
     justify-content: center;
     align-items: center;
     row-gap: 10px;
