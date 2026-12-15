@@ -204,6 +204,10 @@ main {
     gap: 20px;
 }
 
+/* 최신 주보 로딩 전 이미지 숨김 */
+.bulletin[hidden] {
+    display: none;
+}
 
 /* 이미지 확대 버튼 */
 .image-button {
