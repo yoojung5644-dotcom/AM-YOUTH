@@ -1,3 +1,13 @@
 bulletin.json
 events.json
 .vscode/settings.json
+
+# 생일 명단 원본 업로드 방지
+birthdays.xlsx
+~$*.xlsx
+
+# 테스트용 생일 정보 업로드 방지
+birthdays.test.json
+
+# Node.js 라이브러리 업로드 방지
+node_modules/
