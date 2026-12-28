@@ -349,7 +349,7 @@ main {
 /* 예배 안내 제목 */
 .worship-time-title {
     margin-top: 0px;
-    margin-bottom: 18px;
+    margin-bottom: 24px;
     margin-left: 0px;
     margin-right: 0px;
     font-size: 24px;
@@ -437,7 +437,7 @@ main {
 }
 
 .vision-title {
-    margin: 0 0 18px;
+    margin: 0 0 24px;
     color: var(--navy);
     font-size: 24px;
     font-weight: 800;
@@ -482,7 +482,7 @@ main {
 
 /* 표어 제목 */
 .motto-title {
-    margin: 0 0 18px;
+    margin: 0 0 24px;
     font-size: 24px;
     font-weight: 800;
     letter-spacing: -1px;
