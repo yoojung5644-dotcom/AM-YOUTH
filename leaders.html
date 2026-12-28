@@ -75,5 +75,36 @@
         <p class="copyright">© AM YOUTH. All rights reserved.</p>
     </footer>
 
+<script>
+    document.querySelectorAll(".back-button, .return-button")
+        .forEach(button => {
+            button.addEventListener("click", event => {
+
+                const previousPage = document.referrer;
+                const mainPage = new URL(
+                    "index.html", location.href
+                );
+
+                if (previousPage) {
+                    const referrer = new URL(previousPage);
+
+                    if (
+                        referrer.origin === mainPage.origin &&
+                        (
+                            referrer.pathname === mainPage.pathname ||
+                            referrer.pathname === mainPage.pathname.replace(
+                                /index\.html$/, ""
+                            )
+                        )
+                    ) {
+                        event.preventDefault();
+                        history.back();
+                    }
+                }
+
+            });
+        });
+</script>
+
 </body>
 </html>
