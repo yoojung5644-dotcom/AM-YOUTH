@@ -275,13 +275,101 @@ async function loadBirthdays(bulletinDate) {
 
 }
 
+// 상세 페이지 이동 전 스크롤 위치 저장
+document.querySelectorAll(".about-button").forEach(button => {
+    button.addEventListener("click", () => {
+
+        sessionStorage.setItem(
+            "mainScrollPosition",
+            String(window.scrollY)
+        );
+
+        sessionStorage.setItem(
+            "mainScrollOffset",
+            String(button.getBoundingClientRect().top)
+        );
+
+        sessionStorage.setItem(
+            "mainScrollTarget",
+            button.getAttribute("href")
+        );
+
+    });
+});
+
+
+// 메인 페이지 스크롤 위치 복원
+function restoreMainScroll() {
+
+    const savedPosition =
+        sessionStorage.getItem("mainScrollPosition");
+
+    const savedOffset =
+        sessionStorage.getItem("mainScrollOffset");
+
+    const savedTarget =
+        sessionStorage.getItem("mainScrollTarget");
+
+    if (savedPosition === null) return;
+
+    const target = Array.from(
+        document.querySelectorAll(".about-button")
+    ).find(button =>
+        button.getAttribute("href") === savedTarget
+    );
+
+    const position = target && savedOffset !== null
+        ? window.scrollY +
+          target.getBoundingClientRect().top -
+          Number(savedOffset)
+        : Number(savedPosition);
+
+    window.scrollTo({
+        top: position,
+        behavior: "instant"
+    });
+
+    sessionStorage.removeItem("mainScrollPosition");
+    sessionStorage.removeItem("mainScrollOffset");
+    sessionStorage.removeItem("mainScrollTarget");
+}
+
 
 // 홈페이지 접속 시 최신 주보, 행사 및 생일 불러오기
-loadBulletin().then(bulletinDate => {
+loadBulletin().then(async bulletinDate => {
 
-    loadEvents(bulletinDate);
-    loadBirthdays(bulletinDate);
+    await Promise.all([
+        loadEvents(bulletinDate),
+        loadBirthdays(bulletinDate)
+    ]);
 
+    // 행사 포스터 이미지 로딩 완료 대기
+    const eventImages = document.querySelectorAll(
+        "#eventList img"
+    );
+
+    await Promise.allSettled(
+        Array.from(eventImages, image => image.decode())
+    );
+
+    // 웹폰트 로딩 완료 대기
+    if (document.fonts) {
+        await document.fonts.ready;
+    }
+
+    // 화면 배치 완료 후 스크롤 위치 복원
+    requestAnimationFrame(() => {
+        requestAnimationFrame(restoreMainScroll);
+    });
+
+});
+
+
+// 브라우저 자체 뒤로가기 대응
+window.addEventListener("pageshow", event => {
+    if (event.persisted) {
+        requestAnimationFrame(restoreMainScroll);
+    }
 });
 
 
