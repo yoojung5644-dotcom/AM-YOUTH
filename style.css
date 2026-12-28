@@ -1601,3 +1601,49 @@ body.modal-open {
     line-height: 1.5;
     text-align: center;
 }
+
+/* ======================================== */
+/* 초원별 좌우 세로 배치 */
+/* ======================================== */
+
+
+/* 푸른물가와 엘라 좌우 배치 */
+.mokjang-main .chowon-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    align-items: start;
+}
+
+
+/* 좌우 초원 시작 위치 통일 */
+.mokjang-main .chowon-layout .chowon-section {
+    min-width: 0;
+    margin-top: 20px;
+    margin-bottom: 0px;
+}
+
+
+/* 초원명과 초원장 세로 가운데 정렬 */
+.mokjang-main .chowon-layout .chowon-heading {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin-top: 0px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+
+/* 초원별 목장 카드 세로 배치 */
+.mokjang-main .chowon-layout .mokjang-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+}
+
+
+/* 새가족 목장 별도 배치 */
+.mokjang-main .newcomer-mokjang-section {
+    margin-top: 40px;
+}
