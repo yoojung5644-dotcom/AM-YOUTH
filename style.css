@@ -197,11 +197,13 @@ main {
 }
 
 
-/* 주보 이미지 간격 */
+/* 주보 이미지 2열 배치 및 간격 */
 .bulletin {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 10px;
+    row-gap: 16px;
 }
 
 /* 최신 주보 로딩 전 이미지 숨김 */
