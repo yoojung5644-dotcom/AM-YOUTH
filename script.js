@@ -216,7 +216,7 @@ async function loadBirthdays(bulletinDate) {
         }
 
         // 2027년 1월 2일 주보부터 생일 안내 시작
-        if (bulletinDate < "2027.01.02.") {
+        if (bulletinDate < "2027.01.02") {
             return;
         }
 
