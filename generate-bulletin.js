@@ -187,7 +187,7 @@ function generateBulletin() {
     const day = latestDate.slice(4, 6);
 
     const bulletin = {
-        date: `${year}.${month}.${day}.`,
+        date: `${year}.${month}.${day}`,
         images: [
             "images/" + bulletins[latestDate]["1"],
             "images/" + bulletins[latestDate]["2"]
@@ -923,7 +923,7 @@ async function start() {
 
             // 실제 주보 변경 없이 2027년 첫 주 생일 테스트
             await generateBirthdays({
-                date: "2027.01.02."
+                date: "2027.01.02"
             });
 
             console.log("생일 테스트 완료");
