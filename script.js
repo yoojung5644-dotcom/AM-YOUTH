@@ -77,7 +77,7 @@ async function loadEvents(bulletinDate) {
         }
 
         // 주보 날짜 형식 확인
-        if (!/^\d{4}\.\d{2}\.\d{2}\.$/.test(bulletinDate)) {
+        if (!/^\d{4}\.\d{2}\.\d{2}$/.test(bulletinDate)) {
             return;
         }
 
